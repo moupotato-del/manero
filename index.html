@@ -455,7 +455,7 @@
         <div class="modal-box">
             <h3 style="margin-top:0; color:#0f172a; font-size:1rem;">📦 商品をタップして数量を選択</h3>
             <p style="font-size:0.75rem; color:#64748b; margin-top:-4px; margin-bottom:8px;">
-                商品行の左側タップで「＋1」、**数量の数字部分を直接タッチ**するとテンキーで任意の数量を直接入力できます！
+                商品行の左側タップで「＋1」、<strong>数量の数字部分を直接タッチ</strong>するとテンキーで任意の数量を直接入力できます！
             </p>
             
             <div style="margin-bottom:8px;">
@@ -523,6 +523,22 @@
             <div style="display:flex; gap:6px; margin-top:8px;">
                 <button onclick="npClose()" style="flex:1; background:#64748b; color:white; padding:8px; font-size:0.85rem; border:none; border-radius:4px; cursor:pointer;">キャンセル</button>
                 <button onclick="npConfirm()" style="flex:1; background:#0f172a; color:white; padding:8px; font-size:0.85rem; border:none; border-radius:4px; cursor:pointer;">確定</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 日付ロック解除パスワードモーダル -->
+    <div id="dateLockModal" class="utility-modal">
+        <div class="utility-box" style="text-align:center;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h3 style="margin:0; color:#0f172a; font-size:1rem;">🔒 発行日のロック解除</h3>
+                <button onclick="closeModal('dateLockModal')" style="background:none; border:none; font-size:1.1rem; font-weight:bold; cursor:pointer;">✕</button>
+            </div>
+            <p style="font-size:0.85rem; color:#64748b; margin-top:0; margin-bottom:12px;">パスワードを入力してください</p>
+            <input type="password" id="dateLockPasswordInput" inputmode="numeric" style="width:100%; padding:10px; font-size:1.2rem; text-align:center; letter-spacing:4px; border:1px solid #cbd5e1; border-radius:4px; margin-bottom:12px;" onkeydown="if(event.key==='Enter') verifyDateLockPassword();">
+            <div style="display:flex; gap:6px;">
+                <button onclick="closeModal('dateLockModal')" style="flex:1; background:#64748b; color:white; border:none; padding:10px; border-radius:4px; font-weight:bold; cursor:pointer;">キャンセル</button>
+                <button onclick="verifyDateLockPassword()" style="flex:1; background:#0f172a; color:white; border:none; padding:10px; border-radius:4px; font-weight:bold; cursor:pointer;">解除</button>
             </div>
         </div>
     </div>
@@ -682,8 +698,11 @@
             </div>
 
             <div class="sub-panel">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                    <h3 id="selectedStoreName" style="margin:0; color:#0f172a; font-size:0.95rem;">店舗を選択してください</h3>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px;">
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <h3 id="selectedStoreName" style="margin:0; color:#0f172a; font-size:0.95rem;">店舗を選択してください</h3>
+                        <button onclick="editStore(currentStoreIndex)" style="font-size:0.75rem; padding:4px 8px; background:#e2e8f0; color:#0f172a; border:1px solid #cbd5e1; border-radius:4px; font-weight:bold; cursor:pointer;">✏️ 店舗詳細を編集</button>
+                    </div>
                     <div style="display:flex; gap:4px;">
                         <button onclick="switchTab('nohin')" id="btnTabNohin" style="font-size:0.75rem; padding:4px 6px; cursor:pointer;">委託納品書</button>
                         <button onclick="switchTab('henpin')" id="btnTabHenpin" style="font-size:0.75rem; padding:4px 6px; cursor:pointer;">返品伝票</button>
@@ -693,10 +712,11 @@
 
                 <div class="input-control-box">
                     <div style="display:flex; justify-content:space-between; margin-bottom:8px; align-items:center; flex-wrap:wrap; gap:5px;">
-                        <div>
+                        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:4px;">
                             <label>発行日:</label>
-                            <input type="text" id="inputDate" value="26/10/28 09:15" style="width:100px; padding:4px;" oninput="renderPreview()">
-                            <label>伝票No:</label>
+                            <input type="text" id="inputDate" value="26/10/28 09:15" readonly onclick="handleDateInputClick()" style="width:110px; padding:4px; background:#e2e8f0; cursor:pointer;" oninput="renderPreview()">
+                            <button type="button" id="dateLockBtn" onclick="toggleDateLock()" style="font-size:0.75rem; padding:4px 6px; background:#475569; color:white; border:none; border-radius:4px; cursor:pointer;" title="ロック解除">🔒</button>
+                            <label style="margin-left:4px;">伝票No:</label>
                             <input type="text" id="inputDenpyoNo" readonly style="width:130px; padding:4px; background:#e2e8f0; font-weight:bold; text-align:center;" title="自動付与されるため重複しません">
                         </div>
                         <div>
@@ -748,7 +768,10 @@
                     <div style="margin-bottom:6px;"><label>電話番号</label><input type="text" id="editTel" style="width:100%; box-sizing:border-box; padding:6px;"></div>
                     <div style="margin-bottom:6px;"><label>郵便番号</label><input type="text" id="editZip" style="width:100%; box-sizing:border-box; padding:6px;"></div>
                     <div style="margin-bottom:6px;"><label>掛率設定</label><input type="text" id="editRate" value="60TAX" style="width:100%; box-sizing:border-box; padding:6px;"></div>
-                    <button onclick="saveStoreEdit()" style="margin-top:6px; width:100%; padding:8px; font-size:0.85rem; background:#0f172a; color:white; border:none; border-radius:4px;">💾 保存する</button>
+                    <div style="display:flex; gap:6px; margin-top:6px;">
+                        <button onclick="saveStoreEdit()" style="flex:2; padding:8px; font-size:0.85rem; background:#0f172a; color:white; border:none; border-radius:4px; font-weight:bold; cursor:pointer;">💾 保存する</button>
+                        <button onclick="document.getElementById('storeEditSection').style.display='none';" style="flex:1; padding:8px; font-size:0.85rem; background:#64748b; color:white; border:none; border-radius:4px; font-weight:bold; cursor:pointer;">閉じる</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -957,6 +980,8 @@ let activeInputCallback = null;
 let isFirstKeyStroke = true;
 let tempSelectedQtys = {};
 
+let isDateLocked = true;
+
 let hasShownBottomToast = false;
 let toastTimeout = null;
 let actionToastTimeout = null;
@@ -969,6 +994,56 @@ window.onload = function() {
     const savedMemo = localStorage.getItem('manero_memo');
     if (savedMemo) document.getElementById('quickMemo').value = savedMemo;
 };
+
+/* 発行日ロック機能 */
+function handleDateInputClick() {
+    if (isDateLocked) {
+        toggleDateLock();
+    }
+}
+
+function toggleDateLock() {
+    const input = document.getElementById('inputDate');
+    const btn = document.getElementById('dateLockBtn');
+    if (isDateLocked) {
+        document.getElementById('dateLockPasswordInput').value = '';
+        openModal('dateLockModal');
+        setTimeout(() => {
+            document.getElementById('dateLockPasswordInput').focus();
+        }, 100);
+    } else {
+        isDateLocked = true;
+        input.readOnly = true;
+        input.style.background = '#e2e8f0';
+        input.style.cursor = 'pointer';
+        btn.innerText = '🔒';
+        btn.style.background = '#475569';
+        btn.title = 'ロック解除';
+        showActionToast('発行日をロックしました');
+    }
+}
+
+function verifyDateLockPassword() {
+    const pw = document.getElementById('dateLockPasswordInput').value;
+    if (pw === '1111') {
+        isDateLocked = false;
+        const input = document.getElementById('inputDate');
+        const btn = document.getElementById('dateLockBtn');
+        input.readOnly = false;
+        input.style.background = '#ffffff';
+        input.style.cursor = 'text';
+        btn.innerText = '🔓';
+        btn.style.background = '#16a34a';
+        btn.title = 'ロックする';
+        closeModal('dateLockModal');
+        input.focus();
+        showActionToast('発行日のロックを解除しました');
+    } else {
+        alert('パスワードが違います。');
+        document.getElementById('dateLockPasswordInput').value = '';
+        document.getElementById('dateLockPasswordInput').focus();
+    }
+}
 
 function showActionToast(msg) {
     const toast = document.getElementById('actionToast');
@@ -1536,8 +1611,8 @@ function generatePreviewHTML() {
             TEL 0247-81-2215 / FAX 0247-81-2216<br>
             登録番号: T63-80001-008040<br>
             <strong>【振込先案内】</strong><br>
-            • 郵便振替: 02210-7-78715 株式会社ベルアビエ<br>
-            • 東邦銀行 船引支店 普通 547061 株式会社ベルアビエ
+- 郵便振替: 02210-7-78715 株式会社ベルアビエ<br>
+- 東邦銀行 船引支店 普通 547061 株式会社ベルアビエ
         </div>
     `;
     
@@ -1766,7 +1841,8 @@ function deleteStore(index) {
 }
 
 function openNewStoreForm() {
-    document.getElementById('storeEditSection').style.display = 'block';
+    const section = document.getElementById('storeEditSection');
+    section.style.display = 'block';
     document.getElementById('storeEditTitle').innerText = "新規店舗登録";
     document.getElementById('editIndex').value = '';
     document.getElementById('editName').value = '';
@@ -1774,12 +1850,14 @@ function openNewStoreForm() {
     document.getElementById('editTel').value = '';
     document.getElementById('editZip').value = '';
     document.getElementById('editRate').value = '60TAX';
+    section.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
 function editStore(index) {
     selectStore(index);
     const store = stores[index];
-    document.getElementById('storeEditSection').style.display = 'block';
+    const section = document.getElementById('storeEditSection');
+    section.style.display = 'block';
     document.getElementById('storeEditTitle').innerText = "店舗情報の編集: " + store.name;
     document.getElementById('editIndex').value = index;
     document.getElementById('editName').value = store.name;
@@ -1787,6 +1865,7 @@ function editStore(index) {
     document.getElementById('editTel').value = store.tel || '';
     document.getElementById('editZip').value = store.zip || '';
     document.getElementById('editRate').value = store.rate || '60TAX';
+    section.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
 function saveStoreEdit() {
