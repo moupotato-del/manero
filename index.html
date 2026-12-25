@@ -197,12 +197,40 @@
         }
         #quickRecentList::-webkit-scrollbar { display: none; }
         .quick-recent-chip {
-            flex: 0 0 auto; max-width: 240px; text-align: left;
-            padding: 7px 10px; background: #f1f5f9; color: #0f172a; border: 1px solid var(--border-color);
-            border-radius: 999px; font-size: 0.8rem; cursor: pointer;
+            flex: 0 0 auto; display: flex; align-items: stretch; max-width: 280px;
+            background: #f1f5f9; border: 1px solid var(--border-color); border-radius: 999px;
+            overflow: hidden;
+        }
+        .quick-recent-main {
+            flex: 1; min-width: 0; min-height: 44px; text-align: left;
+            padding: 8px 6px 8px 12px; background: transparent; color: #0f172a; border: none;
+            font-size: 0.8rem; cursor: pointer;
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
-        .quick-recent-chip:active { background: #e2e8f0; }
+        .quick-recent-main:active { background: #e2e8f0; }
+        .quick-recent-delete {
+            flex: 0 0 44px; min-height: 44px; padding: 0;
+            background: transparent; color: #991b1b; border: none; border-left: 1px solid var(--border-color);
+            font-size: 1rem; font-weight: bold; cursor: pointer;
+        }
+        .quick-recent-delete:active { background: #fee2e2; }
+        #quickRecentAction {
+            display: none; margin-top: 8px; padding: 10px;
+            background: #ecfdf5; border: 1px solid #86efac; border-radius: 8px;
+        }
+        #quickRecentActionText { font-size: 0.9rem; font-weight: bold; color: #14532d; line-height: 1.45; }
+        .quick-recent-action-buttons { display: flex; gap: 8px; margin-top: 8px; }
+        .quick-recent-load-btn {
+            flex: 1; min-height: 48px; padding: 10px 12px;
+            background: #16a34a; color: #fff; border: none; border-radius: 6px;
+            font-size: 0.95rem; font-weight: bold; cursor: pointer;
+        }
+        .quick-recent-close-btn {
+            flex: 0 0 76px; min-height: 48px; padding: 10px 8px;
+            background: #e2e8f0; color: #334155; border: none; border-radius: 6px;
+            font-size: 0.9rem; font-weight: bold; cursor: pointer;
+        }
+        #denpyoInputPanel { scroll-margin-top: 190px; }
 
         .tool-view { display: none; }
         .tool-view.active { display: block; }
@@ -715,8 +743,15 @@
         <div class="quick-input-hint">店舗名・上代（円）・点数を話す/書くだけで伝票に反映します。誤字があっても推測します（例：ひまわり湯沢 1500円×2 掛率50）</div>
         <div id="quickInputResult"></div>
         <div id="quickCandidates" class="quick-candidates"></div>
-        <div class="quick-recent-label" id="quickRecentLabel" style="display:none;">最近入力したところ（タップで再入力）</div>
+        <div class="quick-recent-label" id="quickRecentLabel" style="display:none;">最近入力したところ（タップでその店舗の入力画面へ・数量は増えません）</div>
         <div id="quickRecentList"></div>
+        <div id="quickRecentAction">
+            <div id="quickRecentActionText"></div>
+            <div class="quick-recent-action-buttons">
+                <button type="button" id="quickRecentLoadBtn" class="quick-recent-load-btn" onclick="loadRecentQuickItems()">明細を呼び出して編集（現在の明細と置き換え）</button>
+                <button type="button" class="quick-recent-close-btn" onclick="closeRecentQuickAction()">閉じる</button>
+            </div>
+        </div>
     </div>
 
     
@@ -804,7 +839,7 @@
                 </div>
             </div>
 
-            <div class="sub-panel">
+            <div class="sub-panel" id="denpyoInputPanel">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px;">
                     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                         <h3 id="selectedStoreName" style="margin:0; color:#0f172a; font-size:0.95rem;">店舗を選択してください</h3>
@@ -2464,6 +2499,7 @@ const QUICK_RECENT_KEY = 'manero_recent_inputs';
 const QUICK_RECENT_MAX = 20;
 let quickPendingParsed = null;
 let quickRecognition = null;
+let quickPendingRecent = null;
 
 /* --- 文字の正規化（全角→半角、カタカナ→ひらがな、記号除去） --- */
 function quickToHalfWidth(s) {
@@ -2649,6 +2685,7 @@ changeStoreRate(rateStr);
 filled.push('掛率' + parsed.rate);
 }
 const targetList = (currentTab === 'henpin')? henpinItems: nohinItems;
+const appliedItems = [];
 parsed.items.forEach(it => {
 let master = null;
 if (it.code) master = masterItems.find(mi => mi.code === it.code);
@@ -2660,6 +2697,7 @@ const name = master? master.name: '衣類 ' + listPrice.toLocaleString() + '円�
 const existing = targetList.find(i => i.code === code && i.listPrice === listPrice);
 if (existing) existing.qty += it.qty;
 else targetList.push({ code: code, name: name, qty: it.qty, listPrice: listPrice});
+appliedItems.push({ code: code, name: name, qty: it.qty, listPrice: listPrice});
 filled.push('上代' + listPrice.toLocaleString() + '円×' + it.qty + '点');
 });
 switchApp('denpyo');
@@ -2667,7 +2705,13 @@ renderItemTable();
 const summary = filled.join(' / ');
 quickSetResult(summary? '反映しました：' + summary: '反映できる内容がありませんでした。店舗名・上代・点数を入れてください。',!summary);
 if (summary) {
-saveRecentQuickInput(parsed.raw, (typeof storeIndex === 'number' && stores[storeIndex])? stores[storeIndex].name: '', summary);
+saveRecentQuickInput(parsed.raw, (typeof storeIndex === 'number' && stores[storeIndex])? stores[storeIndex].name: '', summary, {
+storeIndex: (typeof storeIndex === 'number' && stores[storeIndex])? storeIndex: null,
+tab: currentTab,
+rate: document.getElementById('selectRate').value,
+memo: document.getElementById('memoInput').value,
+items: appliedItems
+});
 }
 return summary;
 }
@@ -2766,15 +2810,179 @@ quickSetResult('音声入力を開始できませんでした。文字で入力�
 }
 }
 
-/* --- 最近入力したところ --- */
-function saveRecentQuickInput(text, storeName, summary) {
+/* --- 最近入力したところ ---
+タップでは数量を再加算せず、その店舗の入力画面へ移動して編集できるようにする。
+明細を戻したいときだけ「明細を呼び出して編集」ボタンで置き換える。 */
+function saveRecentQuickInput(text, storeName, summary, extra) {
 let list = lsGetJSON(QUICK_RECENT_KEY, []);
 if (!Array.isArray(list)) list = [];
-list = list.filter(r => r.text!== text);
-list.unshift({ text: text, storeName: storeName, summary: summary, ts: Date.now()});
+list = list.filter(r => r.text !== text);
+const entry = { text: text, storeName: storeName, summary: summary, ts: Date.now() };
+if (extra) {
+entry.storeIndex = (typeof extra.storeIndex === 'number') ? extra.storeIndex : null;
+entry.tab = extra.tab || null;
+entry.rate = extra.rate || null;
+entry.memo = (typeof extra.memo === 'string') ? extra.memo : '';
+entry.items = Array.isArray(extra.items) ? extra.items.map(i => ({
+code: i.code, name: i.name, qty: i.qty, listPrice: i.listPrice
+})) : [];
+}
+list.unshift(entry);
 list = list.slice(0, QUICK_RECENT_MAX);
 lsSetJSON(QUICK_RECENT_KEY, list);
 renderRecentInputs();
+}
+/* 旧形式の履歴（text/storeName/summaryのみ）からも店舗・種別・掛率・明細を推定する */
+function quickRecentDetails(r) {
+const parsed = parseQuickInput(r.text || '');
+let storeIndex = null;
+if (typeof r.storeIndex === 'number' && stores[r.storeIndex] &&
+(!r.storeName || stores[r.storeIndex].name === r.storeName)) {
+storeIndex = r.storeIndex;
+} else if (r.storeName) {
+const idx = stores.findIndex(s => s.name === r.storeName);
+if (idx >= 0) storeIndex = idx;
+}
+if (storeIndex === null && parsed.storeQuery) {
+const ranked = quickRankCandidates(parsed.storeQuery, stores.map(s => s.name));
+if (ranked[0] && ranked[0].score >= 85) storeIndex = ranked[0].index;
+}
+let items = [];
+if (Array.isArray(r.items) && r.items.length > 0) {
+items = r.items.map(i => ({ code: i.code, name: i.name, qty: i.qty, listPrice: i.listPrice }));
+} else {
+parsed.items.forEach(it => {
+let master = null;
+if (it.code) master = masterItems.find(mi => mi.code === it.code);
+if (!master && it.listPrice) master = masterItems.find(mi => mi.price === it.listPrice);
+const listPrice = it.listPrice || (master ? master.price : null);
+if (!listPrice) return;
+items.push({
+code: master ? master.code : String(listPrice).padStart(6, '0'),
+name: master ? master.name : '衣類 ' + listPrice.toLocaleString() + '円売',
+qty: it.qty,
+listPrice: listPrice
+});
+});
+}
+return {
+storeIndex: storeIndex,
+storeName: storeIndex !== null ? stores[storeIndex].name : (r.storeName || ''),
+tab: r.tab || parsed.tab || null,
+rate: r.rate || (parsed.rate ? parsed.rate + 'TAX' : null),
+memo: (typeof r.memo === 'string') ? r.memo : null,
+items: items
+};
+}
+function quickRecentTargetList(tab) {
+return (tab === 'henpin') ? henpinItems : nohinItems;
+}
+function quickRecentItemsAlreadyShown(items, tab) {
+if (!items || items.length === 0) return false;
+const target = quickRecentTargetList(tab);
+return items.every(it => target.some(cur =>
+cur.code === it.code && cur.listPrice === it.listPrice && Number(cur.qty) === Number(it.qty)));
+}
+function scrollToDenpyoInput() {
+const panel = document.getElementById('denpyoInputPanel') || document.getElementById('selectedStoreName');
+if (!panel) return;
+const bar = document.getElementById('quickInputBar');
+const offset = (bar ? bar.offsetHeight : 0) + 10;
+const top = panel.getBoundingClientRect().top + window.pageYOffset - offset;
+window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+}
+function closeRecentQuickAction() {
+quickPendingRecent = null;
+const box = document.getElementById('quickRecentAction');
+if (box) box.style.display = 'none';
+}
+/* 履歴チップのタップ：店舗の入力画面へ移動するだけ。明細・数量は変えない */
+function openRecentQuickInput(r) {
+const detail = quickRecentDetails(r);
+document.getElementById('quickInputText').value = r.text || '';
+if (detail.storeIndex === null) {
+closeRecentQuickAction();
+quickSetResult('店舗「' + (r.storeName || r.text || '') + '」が店舗リストに見つかりませんでした。入力内容は変えていません。', true);
+return;
+}
+if (detail.tab) currentTab = detail.tab;
+selectStore(detail.storeIndex);
+if (detail.rate) {
+ensureRateOption(detail.rate);
+document.getElementById('selectRate').value = detail.rate;
+changeStoreRate(detail.rate);
+}
+if (detail.memo !== null) document.getElementById('memoInput').value = detail.memo;
+switchApp('denpyo');
+renderItemTable();
+
+quickPendingRecent = { entry: r, detail: detail };
+const typeText = currentTab === 'henpin' ? '返品伝票' : currentTab === 'seikyu' ? '請求書' : '委託納品書';
+let msg = '「' + detail.storeName + '」の' + typeText + '入力画面です。明細を編集できます（数量は増えていません）。';
+if (currentTab === 'seikyu') {
+msg += '請求書は集計表示のため、数量の編集は委託納品書／返品伝票タブで行ってください。';
+} else {
+msg += '数量をタップすると変更、✕で削除できます。';
+}
+const actionBox = document.getElementById('quickRecentAction');
+const actionText = document.getElementById('quickRecentActionText');
+const loadBtn = document.getElementById('quickRecentLoadBtn');
+if (detail.items.length > 0 && !quickRecentItemsAlreadyShown(detail.items, currentTab)) {
+msg += 'この履歴の明細は現在の伝票にそのまま入っていません。戻す場合は下のボタンを押してください。';
+if (loadBtn) loadBtn.style.display = 'block';
+} else if (detail.items.length > 0) {
+msg += 'この履歴の明細は表示中です。';
+if (loadBtn) loadBtn.style.display = 'none';
+} else {
+if (loadBtn) loadBtn.style.display = 'none';
+}
+if (actionText) actionText.textContent = msg;
+if (actionBox) actionBox.style.display = 'block';
+quickSetResult(msg, false);
+setTimeout(scrollToDenpyoInput, 60);
+}
+/* 明細を呼び出す：現在の明細と置き換える（加算しない） */
+function loadRecentQuickItems() {
+if (!quickPendingRecent) return;
+const detail = quickPendingRecent.detail;
+if (!detail.items || detail.items.length === 0) return;
+const editTab = (detail.tab === 'henpin') ? 'henpin' : 'nohin';
+const target = quickRecentTargetList(editTab);
+if (target.length > 0 && !quickRecentItemsAlreadyShown(detail.items, editTab)) {
+const ok = confirm('現在の' + (editTab === 'henpin' ? '返品' : '納品') + '明細を、この履歴の明細と置き換えますか？\n（数量は加算されません）');
+if (!ok) return;
+}
+const copied = detail.items.map(i => ({ code: i.code, name: i.name, qty: i.qty, listPrice: i.listPrice }));
+if (editTab === 'henpin') henpinItems = copied;
+else nohinItems = copied;
+currentTab = editTab;
+if (detail.storeIndex !== null && stores[detail.storeIndex]) selectStore(detail.storeIndex);
+if (detail.rate) {
+ensureRateOption(detail.rate);
+document.getElementById('selectRate').value = detail.rate;
+changeStoreRate(detail.rate);
+}
+if (detail.memo !== null) document.getElementById('memoInput').value = detail.memo;
+switchApp('denpyo');
+renderItemTable();
+const msg = '「' + detail.storeName + '」の明細を呼び出しました。数量をタップすると変更、✕で削除できます。';
+const actionText = document.getElementById('quickRecentActionText');
+const loadBtn = document.getElementById('quickRecentLoadBtn');
+if (actionText) actionText.textContent = msg;
+if (loadBtn) loadBtn.style.display = 'none';
+quickSetResult(msg, false);
+setTimeout(scrollToDenpyoInput, 60);
+}
+function deleteRecentQuickInput(r) {
+let list = lsGetJSON(QUICK_RECENT_KEY, []);
+if (!Array.isArray(list)) list = [];
+list = list.filter(x => !(x.text === r.text && x.ts === r.ts));
+lsSetJSON(QUICK_RECENT_KEY, list);
+if (quickPendingRecent && quickPendingRecent.entry.text === r.text && quickPendingRecent.entry.ts === r.ts) {
+closeRecentQuickAction();
+}
+renderRecentInputs();
+quickSetResult('最近の入力から「' + (r.storeName || r.text || '') + '」を削除しました。伝票の明細は変えていません。', false);
 }
 function renderRecentInputs() {
 const box = document.getElementById('quickRecentList');
@@ -2784,6 +2992,7 @@ const list = lsGetJSON(QUICK_RECENT_KEY, []);
 box.innerHTML = '';
 if (!Array.isArray(list) || list.length === 0) {
 if (label) label.style.display = 'none';
+closeRecentQuickAction();
 return;
 }
 if (label) label.style.display = 'block';
@@ -2791,15 +3000,26 @@ list.forEach(r => {
 const d = new Date(r.ts);
 const when = (d.getMonth() + 1) + '/' + d.getDate() + ' ' +
 String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-const chip = document.createElement('button');
-chip.type = 'button';
+const chip = document.createElement('div');
 chip.className = 'quick-recent-chip';
-chip.textContent = (r.storeName || r.text) + (r.summary? '｜' + r.summary: '') + '（' + when + '）';
-chip.title = r.text;
-chip.onclick = () => {
-document.getElementById('quickInputText').value = r.text;
-applyQuickInput(r.text);
+const mainBtn = document.createElement('button');
+mainBtn.type = 'button';
+mainBtn.className = 'quick-recent-main';
+mainBtn.textContent = (r.storeName || r.text) + (r.summary ? '｜' + r.summary : '') + '（' + when + '）';
+mainBtn.title = (r.text || '') + '（タップでその店舗の入力画面へ）';
+mainBtn.onclick = () => openRecentQuickInput(r);
+const deleteBtn = document.createElement('button');
+deleteBtn.type = 'button';
+deleteBtn.className = 'quick-recent-delete';
+deleteBtn.textContent = '×';
+deleteBtn.title = 'この履歴を削除';
+deleteBtn.setAttribute('aria-label', 'この履歴を削除');
+deleteBtn.onclick = (event) => {
+event.stopPropagation();
+deleteRecentQuickInput(r);
 };
+chip.appendChild(mainBtn);
+chip.appendChild(deleteBtn);
 box.appendChild(chip);
 });
 }
