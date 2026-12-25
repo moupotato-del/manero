@@ -653,24 +653,6 @@
         </div>
     </div>
 
-    <!-- 過去伝票の詳細・再表示・コピー用モーダル -->
-    <div id="historyDetailModal" class="utility-modal" style="z-index: 28000;">
-        <div class="modal-box" style="max-width:650px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <h3 style="margin:0; color:#0f172a; font-size:1rem;">保存済み伝票の確認</h3>
-                <button onclick="closeModal('historyDetailModal')" style="background:none; border:none; font-size:1.2rem; font-weight:bold; cursor:pointer;">✕</button>
-            </div>
-            <div id="historyDetailPreview" style="border:1px solid #cbd5e1; border-radius:6px; padding:10px; background:#fff; margin-bottom:10px; max-height:55vh; overflow-y:auto;"></div>
-            <div style="display:flex; flex-direction:column; gap:8px;">
-                <button onclick="copyHistoryDocToNew()" style="width:100%; padding:12px; background:#16a34a; color:white; border:none; border-radius:6px; font-weight:bold; font-size:0.95rem; cursor:pointer;">📋 この伝票をコピーして新規作成</button>
-                <div style="display:flex; gap:8px;">
-                    <button onclick="screenshotHistoryDoc()" style="flex:1; padding:10px; background:#1e293b; color:white; border:none; border-radius:6px; font-weight:bold; font-size:0.9rem; cursor:pointer;">スクショ表示</button>
-                    <button onclick="closeModal('historyDetailModal')" style="flex:1; padding:10px; background:#64748b; color:white; border:none; border-radius:6px; font-weight:bold; font-size:0.9rem; cursor:pointer;">閉じる</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
 <div class="container">
     
     <!-- 端末ホーム（営業画面） -->
@@ -887,10 +869,10 @@
         <button class="back-btn" onclick="switchApp('other')">⬅ その他メニューに戻る</button>
         <div class="sub-panel" style="max-width:700px; margin:20px auto;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px;">
-                <h3 style="margin:0; color:#0f172a; font-size:0.95rem;">📜 直近1年間の伝票履歴（店舗別分散保存）</h3>
+                <h3 style="margin:0; color:#0f172a; font-size:0.95rem;">📜 直近1年間の伝票履歴（タップで編集へ）</h3>
                 <button onclick="clearActionLogs()" style="background:#b91c1c; color:white; border:none; padding:5px 10px; font-size:0.8rem; border-radius:4px;">直近1年分を全消去</button>
             </div>
-            <p style="font-size:0.8rem; color:#64748b; margin-top:0;">1年以上前の伝票は自動で年別アーカイブへ移動するため、動作が重くなりません。タップで再表示・コピーできます。</p>
+            <p style="font-size:0.8rem; color:#64748b; margin-top:0;">履歴をタップするとその店舗の入力画面へ飛び、そのまま編集・上書き保存できます。</p>
             
             <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
                 <input type="text" id="historyFilterStore" placeholder="🔍 店舗名で絞り込み..." oninput="renderHistoryList()" style="flex:2; min-width:140px; padding:8px; border:1px solid #cbd5e1; border-radius:4px; font-size:0.85rem;">
@@ -1057,7 +1039,7 @@ let isDateLocked = true;
 let hasShownBottomToast = false;
 let toastTimeout = null;
 let actionToastTimeout = null;
-let activeHistoryDoc = null;
+let editingDenpyoNo = null;
 
 const DOC_KEY_PREFIX = 'manero_docs_';
 const ARCHIVE_KEY_PREFIX = 'manero_archive_';
@@ -1093,7 +1075,6 @@ window.onload = function() {
         } catch(e) {}
     }
 
-    // 起動時に1年以上前の伝票を年別アーカイブへ自動移動
     autoArchiveOldDocs();
 
     document.getElementById('inputDate').value = formatNowForInput();
@@ -1112,7 +1093,6 @@ window.onload = function() {
     if (savedMemo) document.getElementById('quickMemo').value = savedMemo;
 };
 
-/* 1年以上前の伝票を自動で年別アーカイブへ移動（期間管理） */
 function autoArchiveOldDocs() {
     const oneYearAgo = Date.now() - (365 * 24 * 60 * 60 * 1000);
     const keysToCheck = [];
@@ -1144,7 +1124,6 @@ function autoArchiveOldDocs() {
     });
 }
 
-/* 発行日ロック機能 */
 function handleDateInputClick() {
     if (isDateLocked) {
         document.getElementById('dateLockPasswordInput').value = '';
@@ -1264,8 +1243,11 @@ function openOtherMenu() { switchApp('other'); }
 
 function openDenpyoMode(mode) {
     currentTab = mode;
+    editingDenpyoNo = null;
+    document.getElementById('inputDate').value = formatNowForInput();
     generateUniqueDenpyoNo();
     switchApp('denpyo');
+    selectStore(currentStoreIndex);
     highlightActiveTabButton();
     renderItemTable();
 }
@@ -1281,7 +1263,6 @@ function goHome() { switchApp('home'); }
 function openModal(modalId) { document.getElementById(modalId).style.display = 'flex'; }
 function closeModal(modalId) { document.getElementById(modalId).style.display = 'none'; }
 
-/* 全データのバックアップ（直近1年分＋年別アーカイブ含む） */
 function exportBackupData() {
     const storeDocs = {};
     const archives = {};
@@ -1313,7 +1294,6 @@ function exportBackupData() {
     showActionToast("全バックアップデータを書き出しました！");
 }
 
-/* 年別アーカイブだけ単体書き出し（7年保存用） */
 function exportArchivesOnly() {
     const archives = {};
     let count = 0;
@@ -1850,7 +1830,6 @@ function removeItem(idx) {
     }
 }
 
-/* 納品数を全てリセット */
 function resetAllNohinItems() {
     if (nohinItems.length === 0) {
         showActionToast("納品データはありません");
@@ -2053,13 +2032,20 @@ function switchTab(tab) {
     showActionToast(tab === 'nohin' ? "委託納品書モードに切り替えました" : tab === 'henpin' ? "返品伝票モードに切り替えました" : "請求書モードに切り替えました");
 }
 
-/* 1顧客ごとの分散キーに完全JSON保存（直近1年分） */
 function saveActionLog() {
     const doc = getCurrentDocObject();
     const key = getStoreDocKey(doc.storeName);
     let docs = [];
     try { docs = JSON.parse(localStorage.getItem(key) || '[]'); } catch(e) {}
-    docs.unshift(doc);
+
+    const existIdx = docs.findIndex(d => d.denpyoNo === doc.denpyoNo);
+    if (existIdx >= 0) {
+        doc.createdAt = docs[existIdx].createdAt || Date.now();
+        docs[existIdx] = doc;
+    } else {
+        docs.unshift(doc);
+    }
+
     localStorage.setItem(key, JSON.stringify(docs));
     autoArchiveOldDocs();
 }
@@ -2086,7 +2072,6 @@ function executePrint(mode) {
     window.print();
 }
 
-/* 直近1年間の全店舗履歴を統合表示（店舗名・種別で絞り込み可能） */
 function renderHistoryList() {
     const container = document.getElementById('historyListContainer');
     const filterStore = (document.getElementById('historyFilterStore')?.value || '').trim().toLowerCase();
@@ -2133,41 +2118,36 @@ function renderHistoryList() {
             </div>
             <div style="font-size:0.75rem; color:#64748b; margin-top:2px;">No.${doc.denpyoNo} / 担当: ${doc.tanto || '-'}</div>
         `;
-        card.onclick = () => openHistoryDetail(doc);
+        card.onclick = () => editHistoryDoc(doc);
         container.appendChild(card);
     });
 }
 
-function openHistoryDetail(doc) {
-    activeHistoryDoc = doc;
-    document.getElementById('historyDetailPreview').innerHTML = buildDocPreviewHTML(doc, false);
-    openModal('historyDetailModal');
-}
+function editHistoryDoc(doc) {
+    const storeIdx = stores.findIndex(s => s.name === doc.storeName);
+    if (storeIdx >= 0) {
+        currentStoreIndex = storeIdx;
+    }
 
-function screenshotHistoryDoc() {
-    if (!activeHistoryDoc) return;
-    closeModal('historyDetailModal');
-    document.getElementById('screenshotContentArea').innerHTML = buildDocPreviewHTML(activeHistoryDoc, true);
-    document.getElementById('screenshotModal').style.display = 'flex';
-}
+    currentTab = doc.type || 'nohin';
+    nohinItems = JSON.parse(JSON.stringify(doc.nohinItems || []));
+    henpinItems = JSON.parse(JSON.stringify(doc.henpinItems || []));
+    document.getElementById('memoInput').value = doc.memo || '';
+    document.getElementById('selectRate').value = doc.rate || '60TAX';
+    document.getElementById('inputDate').value = doc.date || formatNowForInput();
+    document.getElementById('inputDenpyoNo').value = doc.denpyoNo || '';
+    editingDenpyoNo = doc.denpyoNo;
 
-function copyHistoryDocToNew() {
-    if (!activeHistoryDoc) return;
-    const storeIdx = stores.findIndex(s => s.name === activeHistoryDoc.storeName);
-    if (storeIdx >= 0) currentStoreIndex = storeIdx;
-    currentTab = activeHistoryDoc.type || 'nohin';
-    nohinItems = JSON.parse(JSON.stringify(activeHistoryDoc.nohinItems || []));
-    henpinItems = JSON.parse(JSON.stringify(activeHistoryDoc.henpinItems || []));
-    document.getElementById('memoInput').value = activeHistoryDoc.memo || '';
-    document.getElementById('selectRate').value = activeHistoryDoc.rate || '60TAX';
-    document.getElementById('inputDate').value = formatNowForInput();
-    generateUniqueDenpyoNo();
-
-    closeModal('historyDetailModal');
     switchApp('denpyo');
     selectStore(currentStoreIndex);
     renderItemTable();
-    showActionToast("過去の伝票をコピーして新規作成画面に呼び出しました！");
+
+    const titleEl = document.getElementById('selectedStoreName');
+    if (titleEl) {
+        titleEl.innerHTML = `${stores[currentStoreIndex].name} <span style="font-size:0.75rem; background:#f59e0b; color:#fff; padding:2px 6px; border-radius:4px; margin-left:4px;">編集中</span>`;
+    }
+
+    showActionToast("履歴を読み込みました。修正後に印刷・スクショで上書き保存されます");
 }
 
 function clearActionLogs() {
