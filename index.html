@@ -657,6 +657,12 @@
     
     <!-- 端末ホーム（営業画面） -->
     <div id="app-home" class="tool-view active">
+        <!-- ホーム画面の一番上の検索窓 -->
+        <div class="sub-panel" style="max-width:420px; margin:8px auto; padding:10px;">
+            <input type="text" id="topHistorySearchHome" placeholder="🔍 店舗名を入力して履歴を検索..." oninput="renderTopHistory('topHistorySearchHome', 'topHistoryListHome')" style="width:100%; padding:10px; font-size:0.95rem; border:2px solid #1e293b; border-radius:6px; background:#fff;">
+            <div id="topHistoryListHome" style="max-height:220px; overflow-y:auto; margin-top:6px;"></div>
+        </div>
+
         <div class="handy-terminal">
             <div class="terminal-top-tabs">
                 <button class="top-tab-btn active-tab" id="tabSeisan" onclick="clickSeisanNav()">精算委託</button>
@@ -721,7 +727,12 @@
     <!-- ① 伝票発行・返品・店舗管理システム画面 -->
     <div id="app-denpyo" class="tool-view">
         <button class="back-btn" onclick="switchApp('seisan-menu')">⬅ 精算委託メニューに戻る</button>
-        <div style="clear:both; margin-bottom:10px;"></div>
+        
+        <!-- 伝票入力画面の一番上の検索窓 -->
+        <div class="sub-panel" style="margin-bottom:10px; padding:10px;">
+            <input type="text" id="topHistorySearchDenpyo" placeholder="🔍 店舗名を入力して履歴を検索..." oninput="renderTopHistory('topHistorySearchDenpyo', 'topHistoryListDenpyo')" style="width:100%; padding:10px; font-size:0.95rem; border:2px solid #1e293b; border-radius:6px; background:#fff;">
+            <div id="topHistoryListDenpyo" style="max-height:220px; overflow-y:auto; margin-top:6px;"></div>
+        </div>
 
         <div class="main-grid">
             <div class="sub-panel">
@@ -867,21 +878,22 @@
     <!-- 履歴確認画面 -->
     <div id="app-history" class="tool-view">
         <button class="back-btn" onclick="switchApp('other')">⬅ その他メニューに戻る</button>
-        <div class="sub-panel" style="max-width:700px; margin:20px auto;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px;">
-                <h3 style="margin:0; color:#0f172a; font-size:0.95rem;">📜 直近1年間の伝票履歴（タップで編集へ）</h3>
-                <button onclick="clearActionLogs()" style="background:#b91c1c; color:white; border:none; padding:5px 10px; font-size:0.8rem; border-radius:4px;">直近1年分を全消去</button>
-            </div>
-            <p style="font-size:0.8rem; color:#64748b; margin-top:0;">履歴をタップするとその店舗の入力画面へ飛び、そのまま編集・上書き保存できます。</p>
+        <div class="sub-panel" style="max-width:700px; margin:10px auto;">
+            <h3 style="margin:0 0 8px 0; color:#0f172a; font-size:1rem;">📜 直近1年間の伝票履歴</h3>
             
-            <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
-                <input type="text" id="historyFilterStore" placeholder="🔍 店舗名で絞り込み..." oninput="renderHistoryList()" style="flex:2; min-width:140px; padding:8px; border:1px solid #cbd5e1; border-radius:4px; font-size:0.85rem;">
-                <select id="historyFilterType" onchange="renderHistoryList()" style="flex:1; min-width:110px; padding:8px; border:1px solid #cbd5e1; border-radius:4px; font-size:0.85rem;">
-                    <option value="">全種別</option>
-                    <option value="nohin">委託納品書</option>
-                    <option value="henpin">返品伝票</option>
-                    <option value="seikyu">請求書</option>
+            <div style="background:#f1f5f9; padding:10px; border:2px solid #1e293b; border-radius:6px; margin-bottom:10px;">
+                <input type="text" id="historyFilterStore" placeholder="🔍 ここに店舗名を入力して検索..." oninput="renderHistoryList()" style="width:100%; padding:10px; font-size:1rem; border:1px solid #94a3b8; border-radius:4px; margin-bottom:6px; background:#ffffff;">
+                <select id="historyFilterType" onchange="renderHistoryList()" style="width:100%; padding:8px; font-size:0.9rem; border:1px solid #94a3b8; border-radius:4px; background:#ffffff;">
+                    <option value="">全種別（納品・返品・請求）</option>
+                    <option value="nohin">委託納品書のみ</option>
+                    <option value="henpin">返品伝票のみ</option>
+                    <option value="seikyu">請求書のみ</option>
                 </select>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <span style="font-size:0.8rem; color:#64748b;">↓ 下の履歴をタップすると編集画面へ飛びます</span>
+                <button onclick="clearActionLogs()" style="background:#b91c1c; color:white; border:none; padding:4px 8px; font-size:0.75rem; border-radius:4px;">全消去</button>
             </div>
 
             <div id="historyListContainer" style="max-height:55vh; overflow-y:auto; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc; padding:10px;"></div>
@@ -2119,6 +2131,63 @@ function renderHistoryList() {
             <div style="font-size:0.75rem; color:#64748b; margin-top:2px;">No.${doc.denpyoNo} / 担当: ${doc.tanto || '-'}</div>
         `;
         card.onclick = () => editHistoryDoc(doc);
+        container.appendChild(card);
+    });
+}
+
+/* 一番上の入力窓から履歴を検索して表示し、タップでその店舗の入力画面へ飛ぶ */
+function renderTopHistory(inputId, listId) {
+    const kw = (document.getElementById(inputId)?.value || '').trim().toLowerCase();
+    const container = document.getElementById(listId);
+    if (!container) return;
+
+    if (!kw) {
+        container.innerHTML = '';
+        return;
+    }
+
+    let allDocs = [];
+    for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith(DOC_KEY_PREFIX)) {
+            try {
+                const list = JSON.parse(localStorage.getItem(k) || '[]');
+                if (Array.isArray(list)) allDocs = allDocs.concat(list);
+            } catch(e) {}
+        }
+    }
+
+    allDocs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    const filtered = allDocs.filter(d => (d.storeName || '').toLowerCase().includes(kw));
+
+    if (filtered.length === 0) {
+        container.innerHTML = `<div style="padding:8px; text-align:center; color:#64748b; font-size:0.85rem;">「${kw}」の履歴はありません</div>`;
+        return;
+    }
+
+    container.innerHTML = '';
+    filtered.slice(0, 10).forEach(doc => {
+        const typeLabel = doc.type === 'henpin' ? '返品' : doc.type === 'seikyu' ? '請求' : '納品';
+        const typeColor = doc.type === 'henpin' ? '#b91c1c' : '#1e293b';
+        const card = document.createElement('div');
+        card.className = 'history-card';
+        card.style.marginBottom = '6px';
+        card.style.padding = '8px 10px';
+        card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:#64748b;">
+                <span>${doc.date}</span>
+                <span style="font-weight:bold; color:${typeColor};">${typeLabel}</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2px;">
+                <strong style="font-size:0.9rem;">${doc.storeName}</strong>
+                <strong style="font-size:0.9rem;">${Number(doc.totalAmount || 0).toLocaleString()} 円</strong>
+            </div>
+        `;
+        card.onclick = () => {
+            document.getElementById(inputId).value = '';
+            container.innerHTML = '';
+            editHistoryDoc(doc);
+        };
         container.appendChild(card);
     });
 }
