@@ -160,50 +160,6 @@
         }
         .bottom-action-btn:hover { background: #942b2b; }
 
-        /* クイック入力バー（トップ固定・音声/文字入力） */
-        #quickInputBar {
-            position: sticky; top: 0; z-index: 900;
-            background: #ffffff; border: 2px solid #0f172a; border-radius: 8px;
-            padding: 8px; margin-bottom: 10px;
-            box-shadow: 0 2px 8px rgba(15,23,42,0.18);
-        }
-        .quick-input-row { display: flex; gap: 6px; }
-        #quickInputText {
-            flex: 1; min-width: 0; padding: 12px 10px; font-size: 1rem;
-            border: 1px solid var(--border-color); border-radius: 6px; box-sizing: border-box;
-        }
-        .quick-voice-btn {
-            padding: 12px 12px; background: #b91c1c; color: #fff; border: none;
-            border-radius: 6px; font-weight: bold; font-size: 0.95rem; cursor: pointer; white-space: nowrap;
-        }
-        .quick-voice-btn.listening { background: #dc2626; animation: quickPulse 1s ease-in-out infinite; }
-        @keyframes quickPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.55; } }
-        .quick-apply-btn {
-            padding: 12px 14px; background: #16a34a; color: #fff; border: none;
-            border-radius: 6px; font-weight: bold; font-size: 0.95rem; cursor: pointer; white-space: nowrap;
-        }
-        .quick-input-hint { font-size: 0.72rem; color: #64748b; margin-top: 5px; }
-        #quickInputResult { font-size: 0.85rem; font-weight: bold; color: #166534; margin-top: 6px; display: none; }
-        #quickInputResult.warn { color: #b45309; }
-        .quick-candidates { display: none; flex-wrap: wrap; gap: 6px; margin-top: 6px; align-items: center; }
-        .quick-candidate-chip {
-            padding: 8px 12px; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b;
-            border-radius: 999px; font-size: 0.9rem; font-weight: bold; cursor: pointer;
-        }
-        .quick-recent-label { font-size: 0.72rem; color: #64748b; font-weight: bold; margin-top: 8px; }
-        #quickRecentList {
-            display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 2px 0;
-            -webkit-overflow-scrolling: touch; scrollbar-width: none;
-        }
-        #quickRecentList::-webkit-scrollbar { display: none; }
-        .quick-recent-chip {
-            flex: 0 0 auto; max-width: 240px; text-align: left;
-            padding: 7px 10px; background: #f1f5f9; color: #0f172a; border: 1px solid var(--border-color);
-            border-radius: 999px; font-size: 0.8rem; cursor: pointer;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
-        .quick-recent-chip:active { background: #e2e8f0; }
-
         .tool-view { display: none; }
         .tool-view.active { display: block; }
         
@@ -255,21 +211,6 @@
         .item-table th, .item-table td { border: 1px solid var(--border-color); padding: 6px 4px; text-align: center; }
         .item-table th { background: #f1f5f9; }
         .item-table input { width: 90%; text-align: center; border: none; background: transparent; font-family: inherit; }
-
-        /* 履歴画面（スマホ片手操作） */
-        .history-filter-bar { display:flex; gap:6px; margin-bottom:10px; }
-        .history-filter-bar input { flex:1; min-width:0; padding:12px 10px; font-size:1rem; border:1px solid #cbd5e1; border-radius:6px; box-sizing:border-box; }
-        .history-filter-bar select { padding:12px 6px; font-size:1rem; border:1px solid #cbd5e1; border-radius:6px; background:#fff; }
-        .history-row { background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:12px; margin-bottom:8px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
-        .history-row:active { background:#f1f5f9; }
-        .history-row .h-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
-        .history-row .h-store { font-weight:bold; font-size:1rem; color:#0f172a; }
-        .history-row .h-total { font-weight:bold; font-size:1rem; white-space:nowrap; }
-        .history-row .h-sub { font-size:0.8rem; color:#64748b; margin-top:4px; }
-        .history-type-badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:0.75rem; font-weight:bold; color:#fff; background:#1e293b; white-space:nowrap; }
-        .history-type-badge.henpin { background:#b91c1c; }
-        .history-type-badge.seikyu { background:#475569; }
-        .history-detail-btn { flex:1; min-width:44%; padding:14px 8px; font-size:0.95rem; font-weight:bold; border:none; border-radius:6px; cursor:pointer; }
 
         /* 伝票中央配置・1枚収まり用レイアウト */
         .preview-container { 
@@ -455,6 +396,17 @@
         #printModal { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 10000; padding: 10px; }
         .modal-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; font-size: 1rem; border-radius: 4px; cursor: pointer; font-weight: bold; }
 
+        /* 履歴カード用 */
+        .history-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 10px;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        .history-card:active { background: #f1f5f9; }
+
         /* ==========================================
            印刷専用設定: 1枚に確実に収め、用紙中央に配置
            ========================================== */
@@ -482,11 +434,9 @@
                 background: white;
                 box-shadow: none;
             }
-            #quickInputBar, #printModal, #numpadModal, #itemSelectModal, .utility-modal, .bottom-scroll-toast, #actionToast {
+            #printModal, #numpadModal, #itemSelectModal, .utility-modal, .bottom-scroll-toast, #actionToast {
                 display: none !important;
             }
-            /* 履歴からの再印刷でもプレビュー領域を印刷対象にする */
-            #app-denpyo { display: block !important; }
         }
     </style>
 </head>
@@ -672,9 +622,9 @@
                 <h3 style="margin:0; color:#0f172a; font-size:1rem;">📅 スケジュール・カレンダー</h3>
                 <button onclick="closeModal('calendarModal')" style="background:none; border:none; font-size:1.1rem; font-weight:bold; cursor:pointer;">✕</button>
             </div>
-            <p style="font-size:0.85rem; color:#64748b; margin-bottom:10px;">2026年10月 / 納品スケジュール</p>
-            <div style="font-size: 0.95rem; background: #f1f5f9; padding: 12px; border-radius: 6px; border: 1px solid var(--border-color); margin-bottom: 12px;">
-                <strong>本日: 2026年10月28日 (水)</strong>
+            <p style="font-size:0.85rem; color:#64748b; margin-bottom:10px;">納品スケジュール</p>
+            <div id="calendarTodayLabel" style="font-size: 0.95rem; background: #f1f5f9; padding: 12px; border-radius: 6px; border: 1px solid var(--border-color); margin-bottom: 12px;">
+                <strong>本日</strong>
             </div>
             <button onclick="closeModal('calendarModal')" style="width:100%; background:#0f172a; color:white; border:none; padding:8px; border-radius:4px; font-weight:bold;">閉じる</button>
         </div>
@@ -703,22 +653,25 @@
         </div>
     </div>
 
-<div class="container">
-    <!-- クイック入力（音声/文字で店舗・上代・点数を自動反映） -->
-    <div id="quickInputBar">
-        <div class="quick-input-row">
-            <input type="text" id="quickInputText" placeholder="例：まねきの湯 上代1000円 3点" autocomplete="off"
-                   onkeydown="if(event.key==='Enter'){event.preventDefault();applyQuickInputFromBox();}">
-            <button type="button" id="quickVoiceBtn" class="quick-voice-btn" onclick="startQuickVoice()">🎤 音声</button>
-            <button type="button" class="quick-apply-btn" onclick="applyQuickInputFromBox()">入力反映</button>
+    <!-- 過去伝票の詳細・再表示・コピー用モーダル -->
+    <div id="historyDetailModal" class="utility-modal" style="z-index: 28000;">
+        <div class="modal-box" style="max-width:650px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <h3 style="margin:0; color:#0f172a; font-size:1rem;">保存済み伝票の確認</h3>
+                <button onclick="closeModal('historyDetailModal')" style="background:none; border:none; font-size:1.2rem; font-weight:bold; cursor:pointer;">✕</button>
+            </div>
+            <div id="historyDetailPreview" style="border:1px solid #cbd5e1; border-radius:6px; padding:10px; background:#fff; margin-bottom:10px; max-height:55vh; overflow-y:auto;"></div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+                <button onclick="copyHistoryDocToNew()" style="width:100%; padding:12px; background:#16a34a; color:white; border:none; border-radius:6px; font-weight:bold; font-size:0.95rem; cursor:pointer;">📋 この伝票をコピーして新規作成</button>
+                <div style="display:flex; gap:8px;">
+                    <button onclick="screenshotHistoryDoc()" style="flex:1; padding:10px; background:#1e293b; color:white; border:none; border-radius:6px; font-weight:bold; font-size:0.9rem; cursor:pointer;">スクショ表示</button>
+                    <button onclick="closeModal('historyDetailModal')" style="flex:1; padding:10px; background:#64748b; color:white; border:none; border-radius:6px; font-weight:bold; font-size:0.9rem; cursor:pointer;">閉じる</button>
+                </div>
+            </div>
         </div>
-        <div class="quick-input-hint">店舗名・上代（円）・点数を話す/書くだけで伝票に反映します。誤字があっても推測します（例：ひまわり湯沢 1500円×2 掛率50）</div>
-        <div id="quickInputResult"></div>
-        <div id="quickCandidates" class="quick-candidates"></div>
-        <div class="quick-recent-label" id="quickRecentLabel" style="display:none;">最近入力したところ（タップで再入力）</div>
-        <div id="quickRecentList"></div>
     </div>
 
+<div class="container">
     
     <!-- 端末ホーム（営業画面） -->
     <div id="app-home" class="tool-view active">
@@ -821,7 +774,7 @@
                     <div style="display:flex; justify-content:space-between; margin-bottom:8px; align-items:center; flex-wrap:wrap; gap:5px;">
                         <div style="display:flex; align-items:center; flex-wrap:wrap; gap:4px;">
                             <label>発行日:</label>
-                            <input type="text" id="inputDate" value="26/10/28 09:15" readonly onclick="handleDateInputClick()" style="width:115px; padding:4px; background:#e2e8f0; cursor:pointer; border:1px solid #cbd5e1; border-radius:3px;" oninput="renderPreview()">
+                            <input type="text" id="inputDate" value="" readonly onclick="handleDateInputClick()" style="width:115px; padding:4px; background:#e2e8f0; cursor:pointer; border:1px solid #cbd5e1; border-radius:3px;" oninput="renderPreview()">
                             <label style="margin-left:6px;">伝票No:</label>
                             <input type="text" id="inputDenpyoNo" readonly style="width:130px; padding:4px; background:#e2e8f0; font-weight:bold; text-align:center;" title="自動付与されるため重複しません">
                         </div>
@@ -844,6 +797,7 @@
                         <tbody id="itemRowsBody"></tbody>
                     </table>
                     <button id="addItemBtn" onclick="openItemSelectModal()" style="font-size:0.75rem; padding:6px 12px; background:#16a34a; color:white; border:none; border-radius:4px; font-weight:bold; cursor:pointer; width:100%;">＋ リストから商品を選択・追加</button>
+                    <button id="resetNohinBtn" onclick="resetAllNohinItems()" style="font-size:0.75rem; padding:6px 12px; background:#b91c1c; color:white; border:none; border-radius:4px; font-weight:bold; cursor:pointer; width:100%; margin-top:6px;">🗑️ 納品数を全てリセット</button>
                 </div>
 
                 <div class="input-control-box" style="margin-top:10px;">
@@ -913,16 +867,16 @@
             <h3>🛠️ その他の便利ツール（普段は収納されています）</h3>
             <p style="font-size:0.85rem; color:#64748b; margin-bottom:15px;">タップするとポップアップ表示またはバックアップを実行できます</p>
             <div style="display:flex; flex-direction:column; gap:10px;">
-                <button onclick="switchApp('history')" style="padding:14px; font-size:1rem; background:#0f172a; color:white; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">📜 発行・操作履歴の確認</button>
+                <button onclick="switchApp('history')" style="padding:14px; font-size:1rem; background:#0f172a; color:white; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">📜 直近1年間の伝票履歴を確認</button>
                 <button onclick="openModal('calendarModal')" style="padding:14px; font-size:1rem; background:#475569; color:white; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">📅 スケジュール・カレンダーを開く</button>
                 <button onclick="openModal('memoModal')" style="padding:14px; font-size:1rem; background:#475569; color:white; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">📝 クイックメモを開く</button>
                 <button onclick="openModal('calcModal')" style="padding:14px; font-size:1rem; background:#475569; color:white; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">🔢 簡易電卓を開く</button>
                 
                 <hr style="border:0; border-top:1px dashed #cbd5e1; margin:10px 0;">
                 
-                <button onclick="exportBackupData()" style="padding:14px; font-size:1rem; background:#16a34a; color:white; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">💾 データをファイルにバックアップ (JSON)</button>
+                <button onclick="exportBackupData()" style="padding:14px; font-size:1rem; background:#16a34a; color:white; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">💾 全データをバックアップ (JSON)</button>
+                <button onclick="exportArchivesOnly()" style="padding:14px; font-size:1rem; background:#0284c7; color:white; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">🗂️ 年別アーカイブだけ書き出し (7年保存用)</button>
                 <button onclick="document.getElementById('importFile').click()" style="padding:14px; font-size:1rem; background:#d97706; color:white; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">📂 バックアップからデータを復元</button>
-                <button onclick="exportArchiveData()" style="padding:14px; font-size:1rem; background:#475569; color:white; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">🗄️ 年別アーカイブだけを書き出す (JSON)</button>
                 <input type="file" id="importFile" style="display:none" accept=".json" onchange="importBackupData(event)">
             </div>
         </div>
@@ -932,31 +886,23 @@
     <div id="app-history" class="tool-view">
         <button class="back-btn" onclick="switchApp('other')">⬅ その他メニューに戻る</button>
         <div class="sub-panel" style="max-width:700px; margin:20px auto;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                <h3 style="margin:0; color:#0f172a; font-size:0.95rem;">📜 ローカル保存されたアクション履歴</h3>
-                <button onclick="clearActionLogs()" style="background:#b91c1c; color:white; border:none; padding:5px 10px; font-size:0.8rem; border-radius:4px;">履歴をすべて消去</button>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px;">
+                <h3 style="margin:0; color:#0f172a; font-size:0.95rem;">📜 直近1年間の伝票履歴（店舗別分散保存）</h3>
+                <button onclick="clearActionLogs()" style="background:#b91c1c; color:white; border:none; padding:5px 10px; font-size:0.8rem; border-radius:4px;">直近1年分を全消去</button>
             </div>
-            <p style="font-size:0.85rem; color:#64748b;">直近1年間の伝票履歴です。行をタップすると当時の伝票を表示し、再印刷・スクショ・コピー新規作成ができます。1年以上前の伝票は年別アーカイブへ自動移動します。</p>
-            <div class="history-filter-bar">
-                <input type="text" id="historyStoreFilter" placeholder="🔍 店舗名で絞り込み" oninput="renderHistoryList()">
-                <select id="historyTypeFilter" onchange="renderHistoryList()">
+            <p style="font-size:0.8rem; color:#64748b; margin-top:0;">1年以上前の伝票は自動で年別アーカイブへ移動するため、動作が重くなりません。タップで再表示・コピーできます。</p>
+            
+            <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
+                <input type="text" id="historyFilterStore" placeholder="🔍 店舗名で絞り込み..." oninput="renderHistoryList()" style="flex:2; min-width:140px; padding:8px; border:1px solid #cbd5e1; border-radius:4px; font-size:0.85rem;">
+                <select id="historyFilterType" onchange="renderHistoryList()" style="flex:1; min-width:110px; padding:8px; border:1px solid #cbd5e1; border-radius:4px; font-size:0.85rem;">
                     <option value="">全種別</option>
-                    <option value="nohin">納品</option>
-                    <option value="henpin">返品</option>
-                    <option value="seikyu">請求</option>
+                    <option value="nohin">委託納品書</option>
+                    <option value="henpin">返品伝票</option>
+                    <option value="seikyu">請求書</option>
                 </select>
             </div>
-            <div id="historyListContainer" style="max-height:60vh; overflow-y:auto; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc; padding:10px;"></div>
-            <div id="historyDetail" style="display:none; margin-top:12px;">
-                <div id="historyPreviewArea" class="preview-container mode-a4"></div>
-                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
-                    <button class="history-detail-btn" style="background:#0f172a; color:white;" onclick="reprintHistoryDoc('A4')">🖨️ 再印刷 (A4)</button>
-                    <button class="history-detail-btn" style="background:#475569; color:white;" onclick="reprintHistoryDoc('MPB20')">🧾 再印刷 (MP-B20)</button>
-                    <button class="history-detail-btn" style="background:#1e293b; color:white;" onclick="screenshotHistoryDoc()">スクショ表示</button>
-                    <button class="history-detail-btn" style="background:#16a34a; color:white;" onclick="copyHistoryDocToNew()">この伝票をコピーして新規作成</button>
-                    <button class="history-detail-btn" style="background:#e2e8f0; color:#334155;" onclick="closeHistoryDetail()">閉じる</button>
-                </div>
-            </div>
+
+            <div id="historyListContainer" style="max-height:55vh; overflow-y:auto; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc; padding:10px;"></div>
         </div>
     </div>
 
@@ -1111,26 +1057,92 @@ let isDateLocked = true;
 let hasShownBottomToast = false;
 let toastTimeout = null;
 let actionToastTimeout = null;
+let activeHistoryDoc = null;
+
+const DOC_KEY_PREFIX = 'manero_docs_';
+const ARCHIVE_KEY_PREFIX = 'manero_archive_';
+
+function formatNowForInput() {
+    const now = new Date();
+    const yy = String(now.getFullYear()).slice(-2);
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const dd = String(now.getDate()).padStart(2, '0');
+    const hh = String(now.getHours()).padStart(2, '0');
+    const min = String(now.getMinutes()).padStart(2, '0');
+    return `${yy}/${mm}/${dd} ${hh}:${min}`;
+}
+
+function getStoreDocKey(storeName) {
+    return DOC_KEY_PREFIX + storeName;
+}
 
 window.onload = function() {
+    const savedStores = localStorage.getItem('manero_stores');
+    if (savedStores) {
+        try {
+            const parsedStores = JSON.parse(savedStores);
+            if (Array.isArray(parsedStores) && parsedStores.length > 0) stores = parsedStores;
+        } catch(e) {}
+    }
+
     const savedMaster = localStorage.getItem('manero_master_items');
     if (savedMaster) {
         try {
             const parsed = JSON.parse(savedMaster);
-            if (Array.isArray(parsed) && parsed.length > 0) {
-                masterItems = parsed;
-            }
+            if (Array.isArray(parsed) && parsed.length > 0) masterItems = parsed;
         } catch(e) {}
     }
+
+    // 起動時に1年以上前の伝票を年別アーカイブへ自動移動
+    autoArchiveOldDocs();
+
+    document.getElementById('inputDate').value = formatNowForInput();
+    const calToday = document.getElementById('calendarTodayLabel');
+    if (calToday) {
+        const now = new Date();
+        const w = ['日','月','火','水','木','金','土'][now.getDay()];
+        calToday.innerHTML = `<strong>本日: ${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日 (${w})</strong>`;
+    }
+
     renderStoreList(stores);
     selectStore(0);
     generateUniqueDenpyoNo();
     renderItemTable();
     const savedMemo = localStorage.getItem('manero_memo');
     if (savedMemo) document.getElementById('quickMemo').value = savedMemo;
-    rotateOldDocs();
-    renderRecentInputs();
 };
+
+/* 1年以上前の伝票を自動で年別アーカイブへ移動（期間管理） */
+function autoArchiveOldDocs() {
+    const oneYearAgo = Date.now() - (365 * 24 * 60 * 60 * 1000);
+    const keysToCheck = [];
+    for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith(DOC_KEY_PREFIX)) keysToCheck.push(k);
+    }
+
+    keysToCheck.forEach(key => {
+        let docs = [];
+        try { docs = JSON.parse(localStorage.getItem(key) || '[]'); } catch(e) { return; }
+        const keep = [];
+        docs.forEach(doc => {
+            const docTime = doc.createdAt || oneYearAgo;
+            if (docTime < oneYearAgo) {
+                const year = new Date(docTime).getFullYear();
+                const archKey = ARCHIVE_KEY_PREFIX + year;
+                let archList = [];
+                try { archList = JSON.parse(localStorage.getItem(archKey) || '[]'); } catch(e) {}
+                archList.push(doc);
+                localStorage.setItem(archKey, JSON.stringify(archList));
+            } else {
+                keep.push(doc);
+            }
+        });
+        if (keep.length !== docs.length) {
+            localStorage.setItem(key, JSON.stringify(keep));
+        }
+    });
+}
 
 /* 発行日ロック機能 */
 function handleDateInputClick() {
@@ -1163,6 +1175,10 @@ function verifyDateLockPassword() {
 
 function saveMasterItemsToStorage() {
     localStorage.setItem('manero_master_items', JSON.stringify(masterItems));
+}
+
+function saveStoresToStorage() {
+    localStorage.setItem('manero_stores', JSON.stringify(stores));
 }
 
 function showActionToast(msg) {
@@ -1265,326 +1281,62 @@ function goHome() { switchApp('home'); }
 function openModal(modalId) { document.getElementById(modalId).style.display = 'flex'; }
 function closeModal(modalId) { document.getElementById(modalId).style.display = 'none'; }
 
-
-/* ============================================================
-   伝票JSON保存（顧客別分散保存・直近1年保持・年別アーカイブ）
-   - 直近365日分: manero_docs_<店舗名>  (件数上限なし)
-   - 1年以上前  : manero_archive_<発行年>
-   ============================================================ */
-const DOC_HOT_PREFIX = 'manero_docs_';
-const DOC_ARCHIVE_PREFIX = 'manero_archive_';
-const DOC_HOT_WINDOW_MS = 365 * 24 * 60 * 60 * 1000;
-let currentHistoryDoc = null;
-let historyDocsCache = [];
-
-function lsGetJSON(key, fallback) {
-    try {
-        const v = localStorage.getItem(key);
-        if (v === null) return fallback;
-        const parsed = JSON.parse(v);
-        return (parsed === null || parsed === undefined) ? fallback : parsed;
-    } catch(e) { return fallback; }
-}
-function lsSetJSON(key, value) {
-    try {
-        localStorage.setItem(key, JSON.stringify(value));
-        return true;
-    } catch(e) {
-        alert('保存容量が不足しています。バックアップを取得してから、古い履歴の整理を検討してください。');
-        return false;
-    }
-}
-function escHtml(str) {
-    return String(str === null || str === undefined ? '' : str)
-        .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-        .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-}
-/* 発行日文字列 "26/10/28 09:15" / "2026/10/28" 等をDateへ。読めなければ現在時刻 */
-function parseIssuedDate(dateStr) {
-    if (dateStr) {
-        const m = String(dateStr).match(/(\d{2,4})[\/\-](\d{1,2})[\/\-](\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?/);
-        if (m) {
-            let y = parseInt(m[1], 10);
-            if (y < 100) y += 2000;
-            const d = new Date(y, parseInt(m[2],10)-1, parseInt(m[3],10),
-                               m[4] ? parseInt(m[4],10) : 0, m[5] ? parseInt(m[5],10) : 0);
-            if (!isNaN(d.getTime())) return d;
-        }
-        const d2 = new Date(dateStr);
-        if (!isNaN(d2.getTime())) return d2;
-    }
-    return new Date();
-}
-function docIssuedTime(doc) {
-    if (doc && doc.issuedAt) {
-        const t = new Date(doc.issuedAt).getTime();
-        if (!isNaN(t)) return t;
-    }
-    return parseIssuedDate(doc ? doc.date : '').getTime();
-}
-function docKeyId(doc) {
-    return [doc.storeName || '', doc.type || '', doc.denpyoNo || ''].join('|');
-}
-/* 現在の入力画面から伝票JSONを組み立てる */
-function buildCurrentDocJSON() {
-    const store = stores[currentStoreIndex] || stores[0];
-    const dateVal = document.getElementById('inputDate').value;
-    const noVal = document.getElementById('inputDenpyoNo').value;
-    const rateStr = document.getElementById('selectRate').value;
-    const multiplier = getRateMultiplier();
-    const memoVal = document.getElementById('memoInput').value;
-    const tantoVal = document.getElementById('tantoSelect').value;
-    const typeText = currentTab === 'henpin' ? '返品伝票' : currentTab === 'seikyu' ? '請求書' : '委託納品書';
-
-    const mapItems = (list) => getSortedItems(list).map(item => {
-        const unitPrice = Math.round(item.listPrice * multiplier);
-        return { code: item.code, name: item.name, qty: item.qty,
-                 listPrice: item.listPrice, unitPrice: unitPrice,
-                 amount: item.qty * unitPrice };
-    });
-
-    let items = [], total = 0;
-    if (currentTab === 'seikyu') {
-        const summaryMap = {};
-        nohinItems.forEach(item => {
-            if (!summaryMap[item.code]) summaryMap[item.code] = { code:item.code, name:item.name, listPrice:item.listPrice, nohinQty:0, henpinQty:0 };
-            summaryMap[item.code].nohinQty += item.qty;
-        });
-        henpinItems.forEach(item => {
-            if (!summaryMap[item.code]) summaryMap[item.code] = { code:item.code, name:item.name, listPrice:item.listPrice, nohinQty:0, henpinQty:0 };
-            summaryMap[item.code].henpinQty += item.qty;
-        });
-        items = Object.values(summaryMap)
-            .sort((a,b) => Math.round(a.listPrice*multiplier) - Math.round(b.listPrice*multiplier))
-            .map(d => {
-                const soldQty = Math.max(0, d.nohinQty - d.henpinQty);
-                const unitPrice = Math.round(d.listPrice * multiplier);
-                total += soldQty * unitPrice;
-                return { code:d.code, name:d.name, qty:soldQty, listPrice:d.listPrice,
-                         unitPrice:unitPrice, amount:soldQty*unitPrice,
-                         nohinQty:d.nohinQty, henpinQty:d.henpinQty, soldQty:soldQty };
-            });
-    } else {
-        items = mapItems(currentTab === 'henpin' ? henpinItems : nohinItems);
-        total = items.reduce((sum, i) => sum + i.amount, 0);
-        if (currentTab === 'henpin') total = -total;
-    }
-
-    return {
-        v: 1,
-        type: currentTab,
-        typeText: typeText,
-        storeName: store.name,
-        store: { name: store.name, address: store.address || '', tel: store.tel || '',
-                 zip: store.zip || '', rate: store.rate || rateStr },
-        rate: rateStr,
-        memo: memoVal,
-        tanto: tantoVal,
-        date: dateVal,
-        issuedAt: parseIssuedDate(dateVal).toISOString(),
-        savedAt: new Date().toISOString(),
-        denpyoNo: noVal,
-        items: items,
-        sourceItems: { nohin: mapItems(nohinItems), henpin: mapItems(henpinItems) },
-        total: total
-    };
-}
-/* 伝票1件を保存先（直近 or アーカイブ）へ。同一伝票Noは上書き（印刷・スクショの二重保存防止） */
-function saveDocToStorage(doc, nowMs) {
-    const now = (typeof nowMs === 'number') ? nowMs : Date.now();
-    const issued = docIssuedTime(doc);
-    let key;
-    if (issued >= now - DOC_HOT_WINDOW_MS) {
-        key = DOC_HOT_PREFIX + doc.storeName;
-    } else {
-        key = DOC_ARCHIVE_PREFIX + new Date(issued).getFullYear();
-    }
-    let list = lsGetJSON(key, []);
-    if (!Array.isArray(list)) list = [];
-    const id = docKeyId(doc);
-    list = list.filter(d => docKeyId(d) !== id);
-    list.unshift(doc);
-    list.sort((a,b) => docIssuedTime(b) - docIssuedTime(a));
-    return lsSetJSON(key, list);
-}
-/* 直近データから1年以上前の伝票を年別アーカイブへ移動 */
-function rotateOldDocs(nowMs) {
-    const now = (typeof nowMs === 'number') ? nowMs : Date.now();
-    const cutoff = now - DOC_HOT_WINDOW_MS;
-    const hotKeys = [];
-    for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (k && k.indexOf(DOC_HOT_PREFIX) === 0) hotKeys.push(k);
-    }
-    hotKeys.forEach(key => {
-        const list = lsGetJSON(key, []);
-        if (!Array.isArray(list) || list.length === 0) return;
-        const keep = [], move = [];
-        list.forEach(doc => { (docIssuedTime(doc) >= cutoff ? keep : move).push(doc); });
-        if (move.length === 0) return;
-        const byYear = {};
-        move.forEach(doc => {
-            const y = new Date(docIssuedTime(doc)).getFullYear();
-            if (!byYear[y]) byYear[y] = [];
-            byYear[y].push(doc);
-        });
-        Object.keys(byYear).forEach(y => {
-            const aKey = DOC_ARCHIVE_PREFIX + y;
-            let archive = lsGetJSON(aKey, []);
-            if (!Array.isArray(archive)) archive = [];
-            const ids = {};
-            archive.forEach(d => { ids[docKeyId(d)] = true; });
-            byYear[y].forEach(doc => { if (!ids[docKeyId(doc)]) archive.push(doc); });
-            archive.sort((a,b) => docIssuedTime(b) - docIssuedTime(a));
-            lsSetJSON(aKey, archive);
-        });
-        if (keep.length === 0) localStorage.removeItem(key);
-        else lsSetJSON(key, keep);
-    });
-}
-/* 保存済み伝票をすべて収集 {docsByStore, archives} */
-function collectStoredDocs() {
-    const docsByStore = {}, archives = {};
+/* 全データのバックアップ（直近1年分＋年別アーカイブ含む） */
+function exportBackupData() {
+    const storeDocs = {};
+    const archives = {};
     for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
         if (!k) continue;
-        if (k.indexOf(DOC_HOT_PREFIX) === 0) {
-            const v = lsGetJSON(k, []);
-            if (Array.isArray(v)) docsByStore[k.slice(DOC_HOT_PREFIX.length)] = v;
-        } else if (k.indexOf(DOC_ARCHIVE_PREFIX) === 0) {
-            const v = lsGetJSON(k, []);
-            if (Array.isArray(v)) archives[k.slice(DOC_ARCHIVE_PREFIX.length)] = v;
+        if (k.startsWith(DOC_KEY_PREFIX)) {
+            storeDocs[k] = JSON.parse(localStorage.getItem(k) || '[]');
+        } else if (k.startsWith(ARCHIVE_KEY_PREFIX)) {
+            archives[k] = JSON.parse(localStorage.getItem(k) || '[]');
         }
     }
-    return { docsByStore: docsByStore, archives: archives };
+
+    const backupObj = {
+        stores: stores,
+        masterItems: masterItems,
+        storeDocs: storeDocs,
+        archives: archives,
+        memo: localStorage.getItem('manero_memo') || '',
+        export_date: new Date().toLocaleString()
+    };
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupObj, null, 2));
+    const downloadAnchor = document.createElement('a');
+    downloadAnchor.setAttribute("href", dataStr);
+    downloadAnchor.setAttribute("download", "manero_backup_" + new Date().toISOString().slice(0,10) + ".json");
+    document.body.appendChild(downloadAnchor);
+    downloadAnchor.click();
+    downloadAnchor.remove();
+    showActionToast("全バックアップデータを書き出しました！");
 }
-function clearStoredDocs() {
-    const keys = [];
+
+/* 年別アーカイブだけ単体書き出し（7年保存用） */
+function exportArchivesOnly() {
+    const archives = {};
+    let count = 0;
     for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
-        if (k && (k.indexOf(DOC_HOT_PREFIX) === 0 || k.indexOf(DOC_ARCHIVE_PREFIX) === 0)) keys.push(k);
+        if (k && k.startsWith(ARCHIVE_KEY_PREFIX)) {
+            const list = JSON.parse(localStorage.getItem(k) || '[]');
+            archives[k] = list;
+            count += list.length;
+        }
     }
-    keys.forEach(k => localStorage.removeItem(k));
-}
-function restoreStoredDocs(docsByStore, archives) {
-    clearStoredDocs();
-    if (docsByStore && typeof docsByStore === 'object') {
-        Object.keys(docsByStore).forEach(storeName => {
-            if (Array.isArray(docsByStore[storeName])) {
-                lsSetJSON(DOC_HOT_PREFIX + storeName, docsByStore[storeName]);
-            }
-        });
+    if (count === 0) {
+        showActionToast("アーカイブ対象（1年以上前）の伝票はまだありません");
+        return;
     }
-    if (archives && typeof archives === 'object') {
-        Object.keys(archives).forEach(year => {
-            if (Array.isArray(archives[year])) {
-                lsSetJSON(DOC_ARCHIVE_PREFIX + year, archives[year]);
-            }
-        });
-    }
-    rotateOldDocs();
-}
-function downloadJSONFile(obj, filename) {
-    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(obj, null, 2));
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ archives, export_date: new Date().toLocaleString() }, null, 2));
     const a = document.createElement('a');
     a.setAttribute("href", dataStr);
-    a.setAttribute("download", filename);
+    a.setAttribute("download", "manero_archive_" + new Date().toISOString().slice(0,10) + ".json");
     document.body.appendChild(a);
     a.click();
     a.remove();
-}
-function exportArchiveData() {
-    rotateOldDocs();
-    const collected = collectStoredDocs();
-    const years = Object.keys(collected.archives);
-    downloadJSONFile({
-        type: 'manero_archive_backup',
-        archives: collected.archives,
-        export_date: new Date().toLocaleString()
-    }, "manero_archive_" + new Date().toISOString().slice(0,10) + ".json");
-    showActionToast(years.length ? "年別アーカイブを書き出しました！" : "アーカイブはまだありません（空ファイル）");
-}
-/* 掛率セレクトに無い値（53TAX等）でも再現できるよう選択肢を補う */
-function ensureRateOption(rateStr) {
-    const sel = document.getElementById('selectRate');
-    if (!sel || !rateStr) return;
-    for (let i = 0; i < sel.options.length; i++) {
-        if (sel.options[i].value === rateStr) return;
-    }
-    const opt = document.createElement('option');
-    opt.value = rateStr; opt.text = rateStr;
-    sel.appendChild(opt);
-}
-/* 保存JSONから伝票HTMLを再描画（現在の入力状態は変えない） */
-function generatePreviewHTMLFromDoc(doc, isMonochrome) {
-    const saved = {
-        tab: currentTab, storeIndex: currentStoreIndex,
-        nohin: nohinItems, henpin: henpinItems,
-        date: document.getElementById('inputDate').value,
-        no: document.getElementById('inputDenpyoNo').value,
-        rate: document.getElementById('selectRate').value,
-        memo: document.getElementById('memoInput').value
-    };
-    let pushedStore = false;
-    try {
-        let idx = stores.findIndex(s => s.name === doc.storeName);
-        if (idx < 0) {
-            stores.push(doc.store || { name: doc.storeName, address:'', tel:'', zip:'', rate: doc.rate });
-            idx = stores.length - 1;
-            pushedStore = true;
-        }
-        currentStoreIndex = idx;
-        currentTab = doc.type || 'nohin';
-        const toInput = (list) => (list || []).map(i => ({
-            code: i.code, name: i.name, qty: i.qty, listPrice: i.listPrice
-        }));
-        if (doc.sourceItems && (doc.sourceItems.nohin || doc.sourceItems.henpin)) {
-            nohinItems = toInput(doc.sourceItems.nohin);
-            henpinItems = toInput(doc.sourceItems.henpin);
-        } else if (currentTab === 'henpin') {
-            henpinItems = toInput(doc.items); nohinItems = [];
-        } else if (currentTab === 'seikyu') {
-            nohinItems = (doc.items || []).map(i => ({ code:i.code, name:i.name, qty:i.nohinQty || i.qty || 0, listPrice:i.listPrice }));
-            henpinItems = (doc.items || []).filter(i => i.henpinQty)
-                .map(i => ({ code:i.code, name:i.name, qty:i.henpinQty, listPrice:i.listPrice }));
-        } else {
-            nohinItems = toInput(doc.items); henpinItems = [];
-        }
-        document.getElementById('inputDate').value = doc.date || '';
-        document.getElementById('inputDenpyoNo').value = doc.denpyoNo || '';
-        ensureRateOption(doc.rate);
-        if (doc.rate) document.getElementById('selectRate').value = doc.rate;
-        document.getElementById('memoInput').value = doc.memo || '';
-        return generatePreviewHTML(!!isMonochrome);
-    } finally {
-        currentTab = saved.tab;
-        currentStoreIndex = saved.storeIndex;
-        nohinItems = saved.nohin;
-        henpinItems = saved.henpin;
-        if (pushedStore) stores.pop();
-        document.getElementById('inputDate').value = saved.date;
-        document.getElementById('inputDenpyoNo').value = saved.no;
-        document.getElementById('selectRate').value = saved.rate;
-        document.getElementById('memoInput').value = saved.memo;
-        renderPreview();
-    }
-}
-
-function exportBackupData() {
-    rotateOldDocs();
-    const collected = collectStoredDocs();
-    const backupObj = {
-        backup_version: 2,
-        stores: stores,
-        masterItems: masterItems,
-        action_logs: JSON.parse(localStorage.getItem('manero_action_logs') || '[]'),
-        memo: localStorage.getItem('manero_memo') || '',
-        docsByStore: collected.docsByStore,
-        archives: collected.archives,
-        export_date: new Date().toLocaleString()
-    };
-    downloadJSONFile(backupObj, "manero_backup_" + new Date().toISOString().slice(0,10) + ".json");
-    showActionToast("バックアップデータを書き出しました！");
+    showActionToast(`年別アーカイブ（${count}件）を書き出しました！`);
 }
 
 function importBackupData(event) {
@@ -1596,21 +1348,27 @@ function importBackupData(event) {
             const imported = JSON.parse(e.target.result);
             if (imported.stores && Array.isArray(imported.stores)) {
                 stores = imported.stores;
+                saveStoresToStorage();
             }
             if (imported.masterItems && Array.isArray(imported.masterItems)) {
                 masterItems = imported.masterItems;
                 saveMasterItemsToStorage();
             }
-            if (imported.action_logs) {
-                localStorage.setItem('manero_action_logs', JSON.stringify(imported.action_logs));
+            if (imported.storeDocs && typeof imported.storeDocs === 'object') {
+                Object.keys(imported.storeDocs).forEach(k => {
+                    localStorage.setItem(k, JSON.stringify(imported.storeDocs[k]));
+                });
+            }
+            if (imported.archives && typeof imported.archives === 'object') {
+                Object.keys(imported.archives).forEach(k => {
+                    localStorage.setItem(k, JSON.stringify(imported.archives[k]));
+                });
             }
             if (imported.memo !== undefined) {
                 localStorage.setItem('manero_memo', imported.memo);
                 document.getElementById('quickMemo').value = imported.memo;
             }
-            if (imported.docsByStore || imported.archives) {
-                restoreStoredDocs(imported.docsByStore || {}, imported.archives || {});
-            }
+            autoArchiveOldDocs();
             renderStoreList(stores);
             selectStore(0);
             showActionToast("バックアップからデータを復元しました！");
@@ -1698,6 +1456,7 @@ function selectStore(index) {
 
 function changeStoreRate(newRate) {
     stores[currentStoreIndex].rate = newRate;
+    saveStoresToStorage();
     renderItemTable();
 }
 
@@ -1891,7 +1650,7 @@ function confirmSelectedItems() {
 
     closeItemSelectModal();
     renderItemTable();
-    showActionToast("商品を明細に追加し、データを記憶しました");
+    showActionToast("商品を明細に追加しました");
 }
 
 function addNewMasterAndQuickSelect() {
@@ -1985,6 +1744,7 @@ function renderItemTable() {
     const thead = document.getElementById('itemTableHead');
     const tableTitleLabel = document.getElementById('tableTitleLabel');
     const addItemBtn = document.getElementById('addItemBtn');
+    const resetNohinBtn = document.getElementById('resetNohinBtn');
 
     if (!tbody || !thead) return;
     tbody.innerHTML = '';
@@ -2012,6 +1772,8 @@ function renderItemTable() {
 
         if(summaryArray.length === 0) {
             tbody.innerHTML = `<tr><td colspan="6" style="padding:15px; color:#64748b; font-size:0.85rem;">納品データまたは返品データがありません。</td></tr>`;
+            if(addItemBtn) addItemBtn.style.display = 'none';
+            if(resetNohinBtn) resetNohinBtn.style.display = 'none';
             renderPreview();
             return;
         }
@@ -2033,6 +1795,7 @@ function renderItemTable() {
         });
 
         if(addItemBtn) addItemBtn.style.display = 'none';
+        if(resetNohinBtn) resetNohinBtn.style.display = 'none';
         renderPreview();
         return;
     }
@@ -2040,6 +1803,7 @@ function renderItemTable() {
     if(tableTitleLabel) tableTitleLabel.innerText = currentTab === 'henpin' ? "返品明細データ (安い順)" : "納品明細データ (安い順)";
     thead.innerHTML = `<tr><th>コード</th><th>品名</th><th>数量</th><th>定価(円)</th><th>単価</th><th>操作</th></tr>`;
     if(addItemBtn) addItemBtn.style.display = 'block';
+    if(resetNohinBtn) resetNohinBtn.style.display = (currentTab === 'nohin') ? 'block' : 'none';
 
     const targetItems = (currentTab === 'henpin') ? henpinItems : nohinItems;
     
@@ -2086,19 +1850,30 @@ function removeItem(idx) {
     }
 }
 
-function generatePreviewHTML(isMonochrome = false) {
-    const store = stores[currentStoreIndex] || stores[0];
-    const dateVal = document.getElementById('inputDate').value;
-    const noVal = document.getElementById('inputDenpyoNo').value;
-    const currentRateStr = document.getElementById('selectRate').value;
-    const multiplier = getRateMultiplier();
-    const memoVal = document.getElementById('memoInput').value;
-    
+/* 納品数を全てリセット */
+function resetAllNohinItems() {
+    if (nohinItems.length === 0) {
+        showActionToast("納品データはありません");
+        return;
+    }
+    if (confirm("⚠️ 現在の納品数をすべてリセット（消去）しますか？\n（※返品データや保存済みの履歴は消えません）")) {
+        nohinItems = [];
+        renderItemTable();
+        showActionToast("納品数をすべてリセットしました");
+    }
+}
+
+function buildDocPreviewHTML(doc, isMonochrome = false) {
+    const currentRateStr = doc.rate || '60TAX';
+    const num = parseInt(currentRateStr, 10);
+    const multiplier = !isNaN(num) ? num / 100 : 0.6;
+    const memoVal = doc.memo || '';
+
     const baseIssuerHtml = `
         <div style="font-size:0.75rem; margin-top:12px; line-height:1.4;">
             <strong>株式会社ベルアビエ デコレ事業部</strong><br>
             〒963-4312 福島県田村市船引町船引字下扇田52<br>
-            <strong>担当: 大和地 (TEL: 080-5562-4600)</strong><br>
+            <strong>担当: ${doc.tanto || '大和地'} (TEL: 080-5562-4600)</strong><br>
             TEL 0247-81-2215 / FAX 0247-81-2216<br>
             登録番号: T63-80001-008040
         </div>
@@ -2108,39 +1883,36 @@ function generatePreviewHTML(isMonochrome = false) {
         <div style="font-size:0.75rem; margin-top:12px; line-height:1.4;">
             <strong>株式会社ベルアビエ デコレ事業部</strong><br>
             〒963-4312 福島県田村市船引町船引字下扇田52<br>
-            <strong>担当: 大和地 (TEL: 080-5562-4600)</strong><br>
+            <strong>担当: ${doc.tanto || '大和地'} (TEL: 080-5562-4600)</strong><br>
             TEL 0247-81-2215 / FAX 0247-81-2216<br>
             登録番号: T63-80001-008040<br>
             <strong>【振込先案内】</strong><br>
-- 郵便振替: 02210-7-78715 株式会社ベルアビエ<br>
-- 東邦銀行 船引支店 普通 547061 株式会社ベルアビエ
+            - 郵便振替: 02210-7-78715 株式会社ベルアビエ<br>
+            - 東邦銀行 船引支店 普通 547061 株式会社ベルアビエ
         </div>
     `;
-    
+
     let innerContent = '';
 
-    if (currentTab === 'nohin') {
-        const sortedNohin = getSortedItems(nohinItems);
+    if (doc.type === 'nohin') {
+        const sorted = [...(doc.nohinItems || [])].sort((a, b) => Math.round(a.listPrice * multiplier) - Math.round(b.listPrice * multiplier));
         let totalAmount = 0;
         let rowsHtml = '';
-        sortedNohin.forEach(item => {
+        sorted.forEach(item => {
             const unitP = Math.round(item.listPrice * multiplier);
             const amount = item.qty * unitP;
             totalAmount += amount;
             rowsHtml += `<tr><td>${item.code}</td><td>${item.name}</td><td>${item.qty}</td><td>${unitP.toLocaleString()}</td><td>${amount.toLocaleString()}</td></tr>`;
         });
-
         innerContent = `
             <div class="denpyo-title">委 託 納 品 書</div>
             <div class="denpyo-header" style="display:flex; justify-content:space-between;">
-                <div>
-                    <strong>${store.name} 様</strong>
-                </div>
+                <div><strong>${doc.storeName} 様</strong></div>
                 <div style="text-align:right;">
-                    伝票No. ${noVal}<br>
-                    日付: ${dateVal}<br>
+                    伝票No. ${doc.denpyoNo}<br>
+                    日付: ${doc.date}<br>
                     掛率: ${currentRateStr}<br>
-                    担当: 大和地 (080-5562-4600)
+                    担当: ${doc.tanto || '大和地'} (080-5562-4600)
                 </div>
             </div>
             <table class="denpyo-table">
@@ -2153,29 +1925,26 @@ function generatePreviewHTML(isMonochrome = false) {
             </div>
             ${baseIssuerHtml}
         `;
-    } else if (currentTab === 'henpin') {
-        const sortedHenpin = getSortedItems(henpinItems);
+    } else if (doc.type === 'henpin') {
+        const sorted = [...(doc.henpinItems || [])].sort((a, b) => Math.round(a.listPrice * multiplier) - Math.round(b.listPrice * multiplier));
         let totalAmount = 0;
         let rowsHtml = '';
-        sortedHenpin.forEach(item => {
+        sorted.forEach(item => {
             const unitP = Math.round(item.listPrice * multiplier);
             const amount = item.qty * unitP;
             totalAmount += amount;
             rowsHtml += `<tr><td>${item.code}</td><td>${item.name}</td><td>${item.qty}</td><td>${unitP.toLocaleString()}</td><td>-${amount.toLocaleString()}</td></tr>`;
         });
-
         const titleColor = isMonochrome ? '#000000' : '#b91c1c';
         innerContent = `
             <div class="denpyo-title" style="color:${titleColor};">返 品 伝 票</div>
             <div class="denpyo-header" style="display:flex; justify-content:space-between;">
-                <div>
-                    <strong>${store.name} 様</strong>
-                </div>
+                <div><strong>${doc.storeName} 様</strong></div>
                 <div style="text-align:right;">
-                    伝票No. ${noVal}<br>
-                    日付: ${dateVal}<br>
+                    伝票No. ${doc.denpyoNo}<br>
+                    日付: ${doc.date}<br>
                     掛率: ${currentRateStr}<br>
-                    担当: 大和地 (080-5562-4600)
+                    担当: ${doc.tanto || '大和地'} (080-5562-4600)
                 </div>
             </div>
             <table class="denpyo-table">
@@ -2189,23 +1958,19 @@ function generatePreviewHTML(isMonochrome = false) {
             ${baseIssuerHtml}
         `;
     } else {
-        let summaryMap = {};
-        nohinItems.forEach(item => {
+        const summaryMap = {};
+        (doc.nohinItems || []).forEach(item => {
             if(!summaryMap[item.code]) summaryMap[item.code] = { code: item.code, name: item.name, listPrice: item.listPrice, nohin: 0, henpin: 0 };
             summaryMap[item.code].nohin += item.qty;
         });
-        henpinItems.forEach(item => {
+        (doc.henpinItems || []).forEach(item => {
             if(!summaryMap[item.code]) summaryMap[item.code] = { code: item.code, name: item.name, listPrice: item.listPrice, nohin: 0, henpin: 0 };
             summaryMap[item.code].henpin += item.qty;
         });
-
-        let summaryArray = Object.values(summaryMap);
-        summaryArray.sort((a, b) => Math.round(a.listPrice * multiplier) - Math.round(b.listPrice * multiplier));
-
+        const summaryArray = Object.values(summaryMap).sort((a, b) => Math.round(a.listPrice * multiplier) - Math.round(b.listPrice * multiplier));
         let totalBilling = 0;
         let seikyuRows = '';
-
-        if(summaryArray.length === 0) {
+        if (summaryArray.length === 0) {
             seikyuRows = `<tr><td colspan="7">納品・返品データがありません</td></tr>`;
         } else {
             summaryArray.forEach(data => {
@@ -2216,16 +1981,13 @@ function generatePreviewHTML(isMonochrome = false) {
                 seikyuRows += `<tr><td>${data.code}</td><td>${data.name}</td><td>${data.nohin}</td><td>${data.henpin}</td><td>${soldQty}</td><td>${unitP.toLocaleString()}</td><td>${amount.toLocaleString()}</td></tr>`;
             });
         }
-
         innerContent = `
             <div class="denpyo-title">請 求 書 (精算)</div>
             <div class="denpyo-header" style="display:flex; justify-content:space-between;">
-                <div>
-                    <strong>${store.name} 様</strong>
-                </div>
+                <div><strong>${doc.storeName} 様</strong></div>
                 <div style="text-align:right;">
-                    伝票No. ${noVal}<br>
-                    日付: ${dateVal}<br>
+                    伝票No. ${doc.denpyoNo}<br>
+                    日付: ${doc.date}<br>
                     掛率: ${currentRateStr}
                 </div>
             </div>
@@ -2247,10 +2009,42 @@ function generatePreviewHTML(isMonochrome = false) {
     return `<div class="denpyo-sheet">${innerContent}</div>`;
 }
 
+function getCurrentDocObject() {
+    const store = stores[currentStoreIndex] || stores[0];
+    const rateStr = document.getElementById('selectRate').value;
+    const multiplier = getRateMultiplier();
+
+    let total = 0;
+    if (currentTab === 'nohin') {
+        nohinItems.forEach(i => total += i.qty * Math.round(i.listPrice * multiplier));
+    } else if (currentTab === 'henpin') {
+        henpinItems.forEach(i => total += i.qty * Math.round(i.listPrice * multiplier));
+    } else {
+        const map = {};
+        nohinItems.forEach(i => { if (!map[i.code]) map[i.code] = { n: 0, h: 0, p: i.listPrice }; map[i.code].n += i.qty; });
+        henpinItems.forEach(i => { if (!map[i.code]) map[i.code] = { n: 0, h: 0, p: i.listPrice }; map[i.code].h += i.qty; });
+        Object.values(map).forEach(d => total += Math.max(0, d.n - d.h) * Math.round(d.p * multiplier));
+    }
+
+    return {
+        date: document.getElementById('inputDate').value,
+        denpyoNo: document.getElementById('inputDenpyoNo').value,
+        storeName: store.name,
+        type: currentTab,
+        tanto: document.getElementById('tantoSelect').value,
+        rate: rateStr,
+        memo: document.getElementById('memoInput').value,
+        nohinItems: JSON.parse(JSON.stringify(nohinItems)),
+        henpinItems: JSON.parse(JSON.stringify(henpinItems)),
+        totalAmount: total,
+        createdAt: Date.now()
+    };
+}
+
 function renderPreview() {
     const area = document.getElementById('previewArea');
     if (!area) return;
-    area.innerHTML = generatePreviewHTML(false);
+    area.innerHTML = buildDocPreviewHTML(getCurrentDocObject(), false);
 }
 
 function switchTab(tab) {
@@ -2259,40 +2053,21 @@ function switchTab(tab) {
     showActionToast(tab === 'nohin' ? "委託納品書モードに切り替えました" : tab === 'henpin' ? "返品伝票モードに切り替えました" : "請求書モードに切り替えました");
 }
 
+/* 1顧客ごとの分散キーに完全JSON保存（直近1年分） */
 function saveActionLog() {
-    const store = stores[currentStoreIndex] || stores[0];
-    const dateVal = document.getElementById('inputDate').value;
-    const noVal = document.getElementById('inputDenpyoNo').value;
-    const tantoVal = document.getElementById('tantoSelect').value;
-
-    let typeText = "委託納品書";
-    if(currentTab === 'henpin') typeText = "返品伝票";
-    if(currentTab === 'seikyu') typeText = "請求書";
-
-    const logData = {
-        date: dateVal,
-        denpyoNo: noVal,
-        storeName: store.name,
-        type: typeText,
-        tanto: tantoVal,
-        timestamp: new Date().toLocaleString()
-    };
-
-    let history = JSON.parse(localStorage.getItem('manero_action_logs') || '[]');
-    history.unshift(logData);
-    localStorage.setItem('manero_action_logs', JSON.stringify(history));
-
-    /* 伝票まるごとJSONを顧客別キーへ保存（直近1年／年別アーカイブ自動振り分け） */
-    try {
-        saveDocToStorage(buildCurrentDocJSON());
-        rotateOldDocs();
-    } catch(e) {}
+    const doc = getCurrentDocObject();
+    const key = getStoreDocKey(doc.storeName);
+    let docs = [];
+    try { docs = JSON.parse(localStorage.getItem(key) || '[]'); } catch(e) {}
+    docs.unshift(doc);
+    localStorage.setItem(key, JSON.stringify(docs));
+    autoArchiveOldDocs();
 }
 
 function openScreenshotMode() {
     saveActionLog();
     const contentArea = document.getElementById('screenshotContentArea');
-    contentArea.innerHTML = generatePreviewHTML(true);
+    contentArea.innerHTML = buildDocPreviewHTML(getCurrentDocObject(), true);
     document.getElementById('screenshotModal').style.display = 'flex';
 }
 
@@ -2305,512 +2080,106 @@ function closePrintModal() { document.getElementById('printModal').style.display
 function executePrint(mode) {
     closePrintModal();
     saveActionLog();
-    showActionToast("印刷データを処理し、履歴に記憶しました！");
+    showActionToast("印刷データを処理し、店舗別に保存しました！");
     const area = document.getElementById('previewArea');
     area.className = mode === 'A4' ? 'preview-container mode-a4' : 'preview-container mode-mpb20';
     window.print();
 }
 
+/* 直近1年間の全店舗履歴を統合表示（店舗名・種別で絞り込み可能） */
 function renderHistoryList() {
-    rotateOldDocs();
     const container = document.getElementById('historyListContainer');
-    const storeFilterEl = document.getElementById('historyStoreFilter');
-    const typeFilterEl = document.getElementById('historyTypeFilter');
-    const storeKeyword = storeFilterEl ? storeFilterEl.value.trim().toLowerCase() : '';
-    const typeFilter = typeFilterEl ? typeFilterEl.value : '';
+    const filterStore = (document.getElementById('historyFilterStore')?.value || '').trim().toLowerCase();
+    const filterType = document.getElementById('historyFilterType')?.value || '';
 
-    const collected = collectStoredDocs();
-    let docs = [];
-    Object.keys(collected.docsByStore).forEach(storeName => {
-        docs = docs.concat(collected.docsByStore[storeName]);
-    });
-    docs.sort((a,b) => docIssuedTime(b) - docIssuedTime(a));
-    docs = docs.filter(doc => {
-        if (typeFilter && doc.type !== typeFilter) return false;
-        if (storeKeyword && (doc.storeName || '').toLowerCase().indexOf(storeKeyword) < 0) return false;
-        return true;
-    });
-    historyDocsCache = docs;
-
-    let html = '';
-    if (docs.length === 0) {
-        html += `<div style="padding:15px; text-align:center; color:#64748b; font-size:0.85rem;">直近1年間の伝票履歴はありません。</div>`;
-    }
-    docs.forEach((doc, i) => {
-        const total = (typeof doc.total === 'number') ? doc.total : 0;
-        html += `<div class="history-row" onclick="openHistoryDoc(${i})">
-            <div class="h-top">
-                <span class="h-store">${escHtml(doc.storeName)}</span>
-                <span class="h-total">${total.toLocaleString()} 円</span>
-            </div>
-            <div class="h-sub">
-                <span class="history-type-badge ${escHtml(doc.type)}">${escHtml(doc.typeText || doc.type)}</span>
-                ${escHtml(doc.date)} ／ 担当: ${escHtml(doc.tanto || '')} ／ No. ${escHtml(doc.denpyoNo)}
-            </div>
-        </div>`;
-    });
-
-    /* 明細JSONが無い旧形式の見出しログは参考表示（タップ不可） */
-    let legacy = lsGetJSON('manero_action_logs', []);
-    if (Array.isArray(legacy) && legacy.length > 0) {
-        const typeTextFilter = typeFilter === 'henpin' ? '返品伝票' : typeFilter === 'seikyu' ? '請求書' : typeFilter === 'nohin' ? '委託納品書' : '';
-        const docIds = {};
-        docs.forEach(d => { docIds[docKeyId(d)] = true; });
-        const legacyFiltered = legacy.filter(h => {
-            if (docIds[[h.storeName || '', h.type === '返品伝票' ? 'henpin' : h.type === '請求書' ? 'seikyu' : 'nohin', h.denpyoNo || ''].join('|')]) return false;
-            if (typeTextFilter && h.type !== typeTextFilter) return false;
-            if (storeKeyword && (h.storeName || '').toLowerCase().indexOf(storeKeyword) < 0) return false;
-            return true;
-        }).slice(0, 50);
-        if (legacyFiltered.length > 0) {
-            html += `<div style="margin:12px 0 6px; font-size:0.8rem; font-weight:bold; color:#64748b;">旧形式の操作ログ（明細なし・再印刷不可）</div>`;
-            legacyFiltered.forEach(h => {
-                html += `<div class="history-row" style="cursor:default; opacity:0.75;">
-                    <div class="h-top"><span class="h-store">${escHtml(h.storeName)}</span></div>
-                    <div class="h-sub">${escHtml(h.type)} ／ ${escHtml(h.date)} ／ 担当: ${escHtml(h.tanto || '')} ／ No. ${escHtml(h.denpyoNo)}</div>
-                </div>`;
-            });
+    let allDocs = [];
+    for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith(DOC_KEY_PREFIX)) {
+            try {
+                const list = JSON.parse(localStorage.getItem(k) || '[]');
+                if (Array.isArray(list)) allDocs = allDocs.concat(list);
+            } catch(e) {}
         }
     }
-    container.innerHTML = html;
+
+    allDocs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+    const filtered = allDocs.filter(d => {
+        if (filterStore && !(d.storeName || '').toLowerCase().includes(filterStore)) return false;
+        if (filterType && d.type !== filterType) return false;
+        return true;
+    });
+
+    if (filtered.length === 0) {
+        container.innerHTML = `<div style="padding:15px; text-align:center; color:#64748b; font-size:0.85rem;">該当する伝票履歴はありません。</div>`;
+        return;
+    }
+
+    container.innerHTML = '';
+    filtered.forEach(doc => {
+        const typeLabel = doc.type === 'henpin' ? '返品伝票' : doc.type === 'seikyu' ? '請求書' : '委託納品書';
+        const typeColor = doc.type === 'henpin' ? '#b91c1c' : '#1e293b';
+        const card = document.createElement('div');
+        card.className = 'history-card';
+        card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                <span style="font-size:0.8rem; color:#64748b;">${doc.date}</span>
+                <span style="font-size:0.8rem; font-weight:bold; color:${typeColor};">${typeLabel}</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="font-size:0.95rem;">${doc.storeName}</strong>
+                <strong style="font-size:0.95rem; color:#0f172a;">${Number(doc.totalAmount || 0).toLocaleString()} 円</strong>
+            </div>
+            <div style="font-size:0.75rem; color:#64748b; margin-top:2px;">No.${doc.denpyoNo} / 担当: ${doc.tanto || '-'}</div>
+        `;
+        card.onclick = () => openHistoryDetail(doc);
+        container.appendChild(card);
+    });
 }
 
-function openHistoryDoc(index) {
-    const doc = historyDocsCache[index];
-    if (!doc) return;
-    currentHistoryDoc = doc;
-    document.getElementById('historyPreviewArea').innerHTML = generatePreviewHTMLFromDoc(doc, false);
-    const detail = document.getElementById('historyDetail');
-    detail.style.display = 'block';
-    detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-function closeHistoryDetail() {
-    currentHistoryDoc = null;
-    document.getElementById('historyDetail').style.display = 'none';
-}
-
-function reprintHistoryDoc(mode) {
-    if (!currentHistoryDoc) return;
-    const area = document.getElementById('previewArea');
-    area.innerHTML = generatePreviewHTMLFromDoc(currentHistoryDoc, false);
-    area.className = mode === 'A4' ? 'preview-container mode-a4' : 'preview-container mode-mpb20';
-    let restored = false;
-    const restore = () => {
-        if (restored) return;
-        restored = true;
-        area.className = 'preview-container mode-a4';
-        renderPreview();
-    };
-    window.addEventListener('afterprint', restore, { once: true });
-    setTimeout(restore, 1500);
-    window.print();
+function openHistoryDetail(doc) {
+    activeHistoryDoc = doc;
+    document.getElementById('historyDetailPreview').innerHTML = buildDocPreviewHTML(doc, false);
+    openModal('historyDetailModal');
 }
 
 function screenshotHistoryDoc() {
-    if (!currentHistoryDoc) return;
-    document.getElementById('screenshotContentArea').innerHTML = generatePreviewHTMLFromDoc(currentHistoryDoc, true);
+    if (!activeHistoryDoc) return;
+    closeModal('historyDetailModal');
+    document.getElementById('screenshotContentArea').innerHTML = buildDocPreviewHTML(activeHistoryDoc, true);
     document.getElementById('screenshotModal').style.display = 'flex';
 }
 
-/* 過去伝票の明細を現在の入力画面へコピーして新規作成 */
 function copyHistoryDocToNew() {
-    const doc = currentHistoryDoc;
-    if (!doc) return;
-    let idx = stores.findIndex(s => s.name === doc.storeName);
-    if (idx < 0) {
-        stores.push(doc.store || { name: doc.storeName, address:'', tel:'', zip:'', rate: doc.rate || '60TAX' });
-        idx = stores.length - 1;
-    }
-    const toInput = (list) => (list || []).map(i => ({
-        code: i.code, name: i.name, qty: i.qty, listPrice: i.listPrice
-    }));
-    if (doc.sourceItems && (doc.sourceItems.nohin || doc.sourceItems.henpin)) {
-        nohinItems = toInput(doc.sourceItems.nohin);
-        henpinItems = toInput(doc.sourceItems.henpin);
-    } else if (doc.type === 'henpin') {
-        henpinItems = toInput(doc.items);
-    } else if (doc.type === 'seikyu') {
-        nohinItems = (doc.items || []).map(i => ({ code:i.code, name:i.name, qty:i.nohinQty || i.qty || 0, listPrice:i.listPrice }));
-        henpinItems = (doc.items || []).filter(i => i.henpinQty)
-            .map(i => ({ code:i.code, name:i.name, qty:i.henpinQty, listPrice:i.listPrice }));
-    } else {
-        nohinItems = toInput(doc.items);
-    }
-    currentTab = doc.type || 'nohin';
-    selectStore(idx);
-    ensureRateOption(doc.rate);
-    if (doc.rate) {
-        document.getElementById('selectRate').value = doc.rate;
-        stores[idx].rate = doc.rate;
-    }
-    document.getElementById('memoInput').value = doc.memo || '';
-    const now = new Date();
-    const pad = (n) => String(n).padStart(2, '0');
-    document.getElementById('inputDate').value =
-        String(now.getFullYear()).slice(-2) + '/' + pad(now.getMonth()+1) + '/' + pad(now.getDate()) +
-        ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
+    if (!activeHistoryDoc) return;
+    const storeIdx = stores.findIndex(s => s.name === activeHistoryDoc.storeName);
+    if (storeIdx >= 0) currentStoreIndex = storeIdx;
+    currentTab = activeHistoryDoc.type || 'nohin';
+    nohinItems = JSON.parse(JSON.stringify(activeHistoryDoc.nohinItems || []));
+    henpinItems = JSON.parse(JSON.stringify(activeHistoryDoc.henpinItems || []));
+    document.getElementById('memoInput').value = activeHistoryDoc.memo || '';
+    document.getElementById('selectRate').value = activeHistoryDoc.rate || '60TAX';
+    document.getElementById('inputDate').value = formatNowForInput();
     generateUniqueDenpyoNo();
+
+    closeModal('historyDetailModal');
     switchApp('denpyo');
+    selectStore(currentStoreIndex);
     renderItemTable();
-    showActionToast('過去伝票をコピーしました。新規伝票として編集できます');
-}
-
-/* ============================================================
-クイック入力（トップ入力窓・音声入力・誤字推測・最近の入力）
-例: 「まねきの湯 上代1000円 3点」「ひまわり湯沢 1500円×2 掛率50」
-============================================================ */
-const QUICK_RECENT_KEY = 'manero_recent_inputs';
-const QUICK_RECENT_MAX = 20;
-let quickPendingParsed = null;
-let quickRecognition = null;
-
-/* --- 文字の正規化（全角→半角、カタカナ→ひらがな、記号除去） --- */
-function quickToHalfWidth(s) {
-return String(s || '')
-.replace(/[！-～]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
-.replace(/　/g, ' ');
-}
-function quickKanaToHira(s) {
-return String(s || '').replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
-}
-function quickNormalize(s) {
-let t = quickKanaToHira(quickToHalfWidth(s)).toLowerCase();
-t = t.replace(/株式会社|\(株\)|㈱/g, '');
-t = t.replace(/[\s・･\-ー―‐()（）\[\]「」『』.,、。\/\\:：;；!！?？~〜]/g, '');
-return t;
-}
-/* 店舗名の比較用：末尾の「店」など表記ゆれを落とす */
-function quickStoreCore(s) {
-let t = quickNormalize(s);
-t = t.replace(/(店舗|支店|本店|店)$/, '');
-return t;
-}
-function quickEditDistance(a, b) {
-const m = a.length, n = b.length;
-if (!m) return n;
-if (!n) return m;
-let prev = [];
-for (let j = 0; j <= n; j++) prev[j] = j;
-for (let i = 1; i <= m; i++) {
-const cur = [i];
-for (let j = 1; j <= n; j++) {
-cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1]? 0: 1));
-}
-prev = cur;
-}
-return prev[n];
-}
-function quickBigramDice(a, b) {
-if (a.length < 2 || b.length < 2) return 0;
-const grams = {};
-for (let i = 0; i < a.length - 1; i++) grams[a.substr(i, 2)] = (grams[a.substr(i, 2)] || 0) + 1;
-let hit = 0;
-for (let i = 0; i < b.length - 1; i++) {
-const g = b.substr(i, 2);
-if (grams[g] > 0) { hit++; grams[g]--;}
-}
-return (2 * hit) / (a.length - 1 + b.length - 1);
-}
-/* 0〜100 の類似スコア */
-function quickMatchScore(query, target) {
-const q = quickStoreCore(query), t = quickStoreCore(target);
-if (!q ||!t) return 0;
-if (q === t) return 100;
-if (t.indexOf(q) >= 0) return 82 + Math.round(16 * q.length / t.length);
-if (q.indexOf(t) >= 0) return 78 + Math.round(16 * t.length / q.length);
-const sim = 1 - quickEditDistance(q, t) / Math.max(q.length, t.length);
-let score = Math.max(sim * 72, quickBigramDice(q, t) * 68);
-let prefix = 0;
-while (prefix < Math.min(q.length, t.length) && q[prefix] === t[prefix]) prefix++;
-if (prefix >= 2) score += Math.min(10, prefix * 3);
-return Math.round(score);
-}
-/* 候補をスコア順に返す [{index, name, score}] */
-function quickRankCandidates(query, names) {
-return names
-.map((name, index) => ({ index: index, name: name, score: quickMatchScore(query, name)}))
-.filter(c => c.score >= 40)
-.sort((a, b) => b.score - a.score);
-}
-
-/* --- 漢数字（千円・三点など音声認識対策） --- */
-function quickKanjiNumbersToDigits(s) {
-const digit = { '一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9};
-let t = String(s || '');
-t = t.replace(/([一二三四五六七八九])万([一二三四五六七八九])千/g, (m, a, b) => String(digit[a] * 10000 + digit[b] * 1000));
-t = t.replace(/([一二三四五六七八九])万/g, (m, a) => String(digit[a] * 10000));
-t = t.replace(/([一二三四五六七八九])千([一二三四五六七八九])百/g, (m, a, b) => String(digit[a] * 1000 + digit[b] * 100));
-t = t.replace(/([一二三四五六七八九])千/g, (m, a) => String(digit[a] * 1000));
-t = t.replace(/千(?=円)/g, '1000');
-t = t.replace(/([一二三四五六七八九])百/g, (m, a) => String(digit[a] * 100));
-t = t.replace(/([一二三四五六七八九十])(?=点|個|枚|本|着|円)/g, (m, a) => a === '十'? '10': String(digit[a]));
-return t;
-}
-
-/* --- 自由文パーサー --- */
-function parseQuickInput(rawText) {
-let text = quickKanjiNumbersToDigits(quickToHalfWidth(rawText)).replace(/,/g, '');
-const parsed = { raw: rawText, storeQuery: '', rate: null, tab: null, items: [], code: null};
-
-/* 種別 */
-if (/返品/.test(text)) parsed.tab = 'henpin';
-else if (/請求/.test(text)) parsed.tab = 'seikyu';
-else if (/納品/.test(text)) parsed.tab = 'nohin';
-text = text.replace(/委託納品書|納品書|返品伝票|請求書|納品|返品|請求/g, ' ');
-
-/* 掛率: 掛率50 / 50% / 50TAX / 5掛 / 6割 */
-let m = text.match(/掛率\s*(\d{2,3})\s*(?:%|パーセント)?/);
-if (!m) m = text.match(/(\d{2,3})\s*(?:%|パーセント|tax)/i);
-if (m && (parseInt(m[1], 10) < 10 || parseInt(m[1], 10) > 100)) m = null;
-if (m) {
-parsed.rate = parseInt(m[1], 10);
-text = text.replace(m[0], ' ');
-} else if ((m = text.match(/(\d)\s*[掛割]/))) {
-parsed.rate = parseInt(m[1], 10) * 10;
-text = text.replace(m[0], ' ');
-}
-
-/* 商品コード（6桁） */
-m = text.match(/(?:コード\s*)?(\d{6})(?!\d)/);
-if (m && masterItems.some(mi => mi.code === m[1])) {
-parsed.code = m[1];
-text = text.replace(m[0], ' ');
-}
-
-/* 明細: 「1000円×3」「上代1000 3点」「1000円 3個」などを順に拾う */
-const prices = [], qtys = [];
-text = text.replace(/(?:上代|定価|価格|値段)?\s*(\d{3,6})\s*円?\s*[×xX*]\s*(\d{1,3})/g, (whole, p, q) => {
-prices.push(parseInt(p, 10)); qtys.push(parseInt(q, 10)); return ' ';
-});
-text = text.replace(/(?:上代|定価|価格|値段)\s*(\d{2,6})\s*円?/g, (whole, p) => {
-prices.push(parseInt(p, 10)); return ' ';
-});
-text = text.replace(/(\d{3,6})\s*円/g, (whole, p) => {
-prices.push(parseInt(p, 10)); return ' ';
-});
-text = text.replace(/(\d{1,3})\s*(?:点|個|枚|本|着)/g, (whole, q) => {
-qtys.push(parseInt(q, 10)); return ' ';
-});
-/* 残った裸の数字: 300以上は上代、それ以外は点数と推測 */
-text = text.replace(/\d+/g, (num) => {
-const v = parseInt(num, 10);
-if (v >= 300) prices.push(v);
-else if (v > 0) qtys.push(v);
-return ' ';
-});
-const count = Math.max(prices.length, parsed.code? 1: 0);
-for (let i = 0; i < count; i++) {
-parsed.items.push({
-code: i === 0? parsed.code: null,
-listPrice: prices[i] || null,
-qty: qtys[i] || 1
-});
-}
-if (parsed.items.length === 0 && qtys.length > 0) {
-parsed.items.push({ code: null, listPrice: null, qty: qtys[0]});
-}
-
-/* 残りが店舗名（＋商品名）の候補テキスト */
-parsed.storeQuery = text
-.replace(/上代|定価|価格|値段|点数|数量|個数|掛率|お願いします|お願い|ください/g, ' ')
-.split(/\s+/)
-.filter(w => w && ['を','に','は','へ','と','です','ます','円'].indexOf(w) < 0)
-.join(' ')
-.replace(/(です|ます|ください)$/, '')
-.trim();
-return parsed;
-}
-
-/* --- 反映 --- */
-function quickSetResult(msg, warn) {
-const el = document.getElementById('quickInputResult');
-if (!el) return;
-el.textContent = msg || '';
-el.style.display = msg? 'block': 'none';
-el.className = warn? 'warn': '';
-}
-function applyQuickParsed(parsed, storeIndex) {
-const filled = [];
-if (parsed.tab) {
-currentTab = parsed.tab;
-highlightActiveTabButton();
-filled.push(parsed.tab === 'henpin'? '返品伝票': parsed.tab === 'seikyu'? '請求書': '委託納品書');
-}
-if (typeof storeIndex === 'number' && stores[storeIndex]) {
-selectStore(storeIndex);
-filled.push('店舗「' + stores[storeIndex].name + '」');
-}
-if (parsed.rate) {
-const rateStr = parsed.rate + 'TAX';
-ensureRateOption(rateStr);
-document.getElementById('selectRate').value = rateStr;
-changeStoreRate(rateStr);
-filled.push('掛率' + parsed.rate);
-}
-const targetList = (currentTab === 'henpin')? henpinItems: nohinItems;
-parsed.items.forEach(it => {
-let master = null;
-if (it.code) master = masterItems.find(mi => mi.code === it.code);
-if (!master && it.listPrice) master = masterItems.find(mi => mi.price === it.listPrice);
-const listPrice = it.listPrice || (master? master.price: null);
-if (!listPrice) return;
-const code = master? master.code: String(listPrice).padStart(6, '0');
-const name = master? master.name: '衣類 ' + listPrice.toLocaleString() + '円売';
-const existing = targetList.find(i => i.code === code && i.listPrice === listPrice);
-if (existing) existing.qty += it.qty;
-else targetList.push({ code: code, name: name, qty: it.qty, listPrice: listPrice});
-filled.push('上代' + listPrice.toLocaleString() + '円×' + it.qty + '点');
-});
-switchApp('denpyo');
-renderItemTable();
-const summary = filled.join(' / ');
-quickSetResult(summary? '反映しました：' + summary: '反映できる内容がありませんでした。店舗名・上代・点数を入れてください。',!summary);
-if (summary) {
-saveRecentQuickInput(parsed.raw, (typeof storeIndex === 'number' && stores[storeIndex])? stores[storeIndex].name: '', summary);
-}
-return summary;
-}
-function applyQuickInput(rawText) {
-const text = String(rawText || '').trim();
-if (!text) { quickSetResult('店舗名・上代・点数を入力してください。', true); return;}
-const parsed = parseQuickInput(text);
-document.getElementById('quickCandidates').style.display = 'none';
-quickPendingParsed = null;
-
-let storeIndex = null;
-if (parsed.storeQuery) {
-const ranked = quickRankCandidates(parsed.storeQuery, stores.map(s => s.name));
-const best = ranked[0], second = ranked[1];
-const margin = second ? best.score - second.score : 999;
-const extraChars = best ? quickStoreCore(parsed.storeQuery).length - quickStoreCore(best.name).length : 0;
-const confident = best && extraChars < 3 && ((best.score >= 85 && margin >= 5) || (best.score >= 62 && margin >= 8));
-if (confident) {
-storeIndex = best.index;
-} else if (ranked.length > 0) {
-/* 自信が持てないときは勝手に決めず候補をタップで選んでもらう */
-quickPendingParsed = parsed;
-const box = document.getElementById('quickCandidates');
-box.innerHTML = '<span style="font-size:0.85rem; font-weight:bold; color:#92400e;">店舗はどれですか？</span>';
-ranked.slice(0, 4).forEach(c => {
-const chip = document.createElement('button');
-chip.type = 'button';
-chip.className = 'quick-candidate-chip';
-chip.textContent = c.name;
-chip.onclick = () => {
-box.style.display = 'none';
-applyQuickParsed(quickPendingParsed, c.index);
-quickPendingParsed = null;
-};
-box.appendChild(chip);
-});
-box.style.display = 'flex';
-quickSetResult('「' + parsed.storeQuery + '」に近い店舗を選んでください。', true);
-return;
-} else {
-quickSetResult('店舗「' + parsed.storeQuery + '」が見つかりませんでした。明細だけ反映します。', true);
-}
-}
-applyQuickParsed(parsed, storeIndex);
-}
-function applyQuickInputFromBox() {
-applyQuickInput(document.getElementById('quickInputText').value);
-}
-
-/* --- 音声入力（Web Speech API） --- */
-function startQuickVoice() {
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-const btn = document.getElementById('quickVoiceBtn');
-if (!SR) {
-quickSetResult('このブラウザは音声入力に未対応です。文字で入力してください（Chrome推奨）。', true);
-return;
-}
-if (quickRecognition) { try { quickRecognition.stop();} catch(e) {} return;}
-const rec = new SR();
-quickRecognition = rec;
-rec.lang = 'ja-JP';
-rec.interimResults = true;
-rec.continuous = false;
-let finalText = '';
-btn.textContent = '🎤 聞き取り中…';
-btn.classList.add('listening');
-rec.onresult = (event) => {
-let interim = '';
-for (let i = event.resultIndex; i < event.results.length; i++) {
-if (event.results[i].isFinal) finalText += event.results[i][0].transcript;
-else interim += event.results[i][0].transcript;
-}
-document.getElementById('quickInputText').value = finalText + interim;
-};
-rec.onerror = (event) => {
-const msg = event.error === 'not-allowed' || event.error === 'service-not-allowed'
-? 'マイクの使用が許可されていません。ブラウザ設定でマイクを許可してください。'
-: event.error === 'no-speech'
-? '声が聞き取れませんでした。もう一度どうぞ。'
-: event.error === 'network'
-? '音声認識に接続できませんでした（ネット接続が必要です）。'
-: '音声入力でエラーになりました。文字で入力してください。';
-quickSetResult(msg, true);
-};
-rec.onend = () => {
-quickRecognition = null;
-btn.textContent = '🎤 音声';
-btn.classList.remove('listening');
-if (finalText.trim()) applyQuickInput(finalText);
-};
-try { rec.start();} catch(e) {
-quickRecognition = null;
-btn.textContent = '🎤 音声';
-btn.classList.remove('listening');
-quickSetResult('音声入力を開始できませんでした。文字で入力してください。', true);
-}
-}
-
-/* --- 最近入力したところ --- */
-function saveRecentQuickInput(text, storeName, summary) {
-let list = lsGetJSON(QUICK_RECENT_KEY, []);
-if (!Array.isArray(list)) list = [];
-list = list.filter(r => r.text!== text);
-list.unshift({ text: text, storeName: storeName, summary: summary, ts: Date.now()});
-list = list.slice(0, QUICK_RECENT_MAX);
-lsSetJSON(QUICK_RECENT_KEY, list);
-renderRecentInputs();
-}
-function renderRecentInputs() {
-const box = document.getElementById('quickRecentList');
-const label = document.getElementById('quickRecentLabel');
-if (!box) return;
-const list = lsGetJSON(QUICK_RECENT_KEY, []);
-box.innerHTML = '';
-if (!Array.isArray(list) || list.length === 0) {
-if (label) label.style.display = 'none';
-return;
-}
-if (label) label.style.display = 'block';
-list.forEach(r => {
-const d = new Date(r.ts);
-const when = (d.getMonth() + 1) + '/' + d.getDate() + ' ' +
-String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-const chip = document.createElement('button');
-chip.type = 'button';
-chip.className = 'quick-recent-chip';
-chip.textContent = (r.storeName || r.text) + (r.summary? '｜' + r.summary: '') + '（' + when + '）';
-chip.title = r.text;
-chip.onclick = () => {
-document.getElementById('quickInputText').value = r.text;
-applyQuickInput(r.text);
-};
-box.appendChild(chip);
-});
+    showActionToast("過去の伝票をコピーして新規作成画面に呼び出しました！");
 }
 
 function clearActionLogs() {
-    if(confirm("⚠️ 保存されているすべての伝票履歴（直近1年分・年別アーカイブ・操作ログ）を消去してもよろしいですか？")) {
-        localStorage.removeItem('manero_action_logs');
-        clearStoredDocs();
-        closeHistoryDetail();
+    if(confirm("⚠️ 端末に保存されている直近1年分の全店舗履歴を消去してもよろしいですか？（年別アーカイブは消えません）")) {
+        const keys = [];
+        for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith(DOC_KEY_PREFIX)) keys.push(k);
+        }
+        keys.forEach(k => localStorage.removeItem(k));
         renderHistoryList();
-        showActionToast("履歴データをすべて消去しました");
+        showActionToast("直近1年分の履歴データを消去しました");
     }
 }
 
@@ -2818,6 +2187,7 @@ function deleteStore(index) {
     const storeName = stores[index].name;
     if (confirm(`⚠️ 本当に店舗「${storeName}」を削除してもよろしいですか？`)) {
         stores.splice(index, 1);
+        saveStoresToStorage();
         if (currentStoreIndex >= stores.length) currentStoreIndex = 0;
         renderStoreList(stores);
         if (stores.length > 0) selectStore(currentStoreIndex);
@@ -2863,10 +2233,12 @@ function saveStoreEdit() {
     if (!name || !address) { alert("店舗名と住所を入力してください。"); return; }
     if (index === "") {
         stores.push({name, address, tel, zip, rate});
+        saveStoresToStorage();
         selectStore(stores.length - 1);
         showActionToast(`新店舗「${name}」を登録しました！`);
     } else {
         stores[index] = {name, address, tel, zip, rate};
+        saveStoresToStorage();
         selectStore(index);
         showActionToast(`店舗情報を更新しました！`);
     }
